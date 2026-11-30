@@ -459,6 +459,8 @@
     .event-group-label:first-child { margin-top: 0; }
     .event-star { color: var(--terra); margin-left: 4px; font-size: .7em; vertical-align: super; }
     .event-footnote { font-size: 13px; line-height: 1.6; color: rgba(245,239,228,.5); margin-top: 18px; max-width: 70ch; }
+    .ev-head{margin-bottom:32px}
+    .ev-head .sec-title{color:var(--cream)}
     .ev-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
     .ev-tab{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:rgba(245,239,228,.03);border:1px solid rgba(245,239,228,.14);border-radius:14px;padding:18px 22px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .3s,border-color .3s,transform .3s}
     .ev-tab-k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:rgba(245,239,228,.5)}
@@ -475,9 +477,9 @@
     .ev27-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
     .ev27-field{display:flex;flex-direction:column;gap:7px}
     .ev27-field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,239,228,.45)}
-    .ev27-field input,.ev27-field select{padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;border-radius:2px;outline:none}
+    .ev27-field input,.ev27-field select,.ev27-field textarea{padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;border-radius:2px;outline:none}
     .ev27-field select option{color:#161510}
-    .ev27-field input:focus,.ev27-field select:focus{border-color:var(--terra)}
+    .ev27-field input:focus,.ev27-field select:focus,.ev27-field textarea:focus{border-color:var(--terra)}
     .ev27-form .btn{align-self:flex-start;margin-top:4px}
     @media (max-width:600px){.ev27-row{grid-template-columns:1fr}.ev27-form .btn{align-self:stretch;text-align:center}}
     .evnl-form {
@@ -1590,13 +1592,26 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   <section id="event">
     <div class="event-layout">
       <div class="event-left-col">
-      <div class="ev-tabs" role="tablist">
-        <button type="button" class="ev-tab is-active" data-panel="2026"><span class="ev-tab-k">2026</span><span class="ev-tab-t" data-en="Upcoming Events">Nächste Events</span></button>
-        <button type="button" class="ev-tab" data-panel="2027"><span class="ev-tab-k">2027</span><span class="ev-tab-t" data-en="Retreats &amp; Journeys">Retreats &amp; Reisen</span></button>
+      <div class="ev-head">
+        <span class="sec-label" data-en="2027">2027</span>
+        <h2 class="sec-title" data-en="Retreats &amp; Journeys">Retreats &amp; Reisen</h2>
       </div>
-      <div class="ev-panel" data-panel="2026">
-      <div id="event-list" class="event-list reveal"></div>
-      <div class="event-nl-inline">
+      <div class="ev-panel" data-panel="2027">
+        <div id="event-list-2027" class="event-list"></div>
+        <form id="ev27-form" class="ev27-form">
+          <p class="event-group-label" data-en="Interest or questions">Interesse oder Fragen</p>
+          <p class="ev27-sub" data-en="Interested in a retreat or have a question? Leave your details and I'll get back to you personally via WhatsApp.">Du interessierst dich für ein Retreat oder hast eine Frage? Trag dich ein, dann melde ich mich persönlich per WhatsApp bei dir.</p>
+          <div class="ev27-field"><label for="ev27-event">Event</label><select id="ev27-event" name="event"></select></div>
+          <div class="ev27-row">
+            <div class="ev27-field"><label for="ev27-name" data-en="First &amp; last name">Vor- &amp; Nachname</label><input id="ev27-name" name="name" type="text" required></div>
+            <div class="ev27-field"><label for="ev27-email">E-Mail</label><input id="ev27-email" name="email" type="email" required></div>
+          </div>
+          <div class="ev27-field"><label for="ev27-nummer" data-en="WhatsApp number">WhatsApp Nummer</label><input id="ev27-nummer" name="nummer" type="tel" required></div>
+          <div class="ev27-field"><label for="ev27-frage" data-en="Your question (optional)">Deine Frage (optional)</label><textarea id="ev27-frage" name="frage" rows="3"></textarea></div>
+          <button type="submit" class="btn" data-en="I'm interested">Ich bin interessiert</button>
+          <p class="evnl-privacy" data-en="Your details are sent directly as a message to Robin's business WhatsApp.">Deine Angaben werden direkt als Nachricht an Robins Business WhatsApp gesendet.</p>
+        </form>
+      <div class="event-nl-inline" style="margin-top:28px">
         <p class="evnl-inline-label" data-en="Don't want to miss any events?">Du willst keine Events mehr verpassen?</p>
         <p class="evnl-inline-sub" data-en="Be the first to get access to new events and exclusive offers.">Erhalte als Erster Zugang zu neuen Events und exklusiven Angeboten.</p>
         <form id="evnl-form" action="https://sendfox.com/form/1vvlkz/1j9ejz" method="POST" class="evnl-form">
@@ -1606,21 +1621,6 @@ html, body { overflow-x: hidden; overflow-x: clip; }
         <div id="evnl-sent" style="display:none; color:#B8925A; font-size:12px; font-weight:500; padding:6px 0;" data-en="♥ You're in! Check your inbox.">♥ Du bist dabei! Schau in dein Postfach.</div>
         <p class="evnl-privacy" data-en="No spam. Unsubscribe anytime.">Kein Spam. Abmeldung jederzeit möglich.</p>
       </div>
-      </div>
-      <div class="ev-panel" data-panel="2027" hidden>
-        <div id="event-list-2027" class="event-list"></div>
-        <form id="ev27-form" class="ev27-form">
-          <p class="event-group-label" data-en="Register interest">Interesse melden</p>
-          <p class="ev27-sub" data-en="Sign up and you'll get the info directly via WhatsApp as soon as registration opens.">Trag dich ein und du bekommst die Infos direkt per WhatsApp, sobald die Anmeldung öffnet.</p>
-          <div class="ev27-field"><label for="ev27-event">Event</label><select id="ev27-event" name="event"></select></div>
-          <div class="ev27-row">
-            <div class="ev27-field"><label for="ev27-name" data-en="First &amp; last name">Vor- &amp; Nachname</label><input id="ev27-name" name="name" type="text" required></div>
-            <div class="ev27-field"><label for="ev27-email">E-Mail</label><input id="ev27-email" name="email" type="email" required></div>
-          </div>
-          <div class="ev27-field"><label for="ev27-nummer" data-en="WhatsApp number">WhatsApp Nummer</label><input id="ev27-nummer" name="nummer" type="tel" required></div>
-          <button type="submit" class="btn" data-en="I'm interested">Ich bin interessiert</button>
-          <p class="evnl-privacy" data-en="Your details are sent directly as a message to Robin's business WhatsApp.">Deine Angaben werden direkt als Nachricht an Robins Business WhatsApp gesendet.</p>
-        </form>
       </div>
       </div><!-- end event-left-col -->
       <div class="phone-mockup reveal">
@@ -1886,13 +1886,13 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   <script>
     let currentLang = 'de';
     const events = [
-      { type:"live", titel:{de:"Plant Medicine Retreat \u00b7 Holland",en:"Plant Medicine Retreat \u00b7 Holland"}, datum:{de:"4. bis 6. Dezember 2026 (noch 1 Platz frei)",en:"December 4\u20136, 2026 (1 spot left)"}, ort:{de:"Holland",en:"Holland"}, preis:{de:"Infos folgen",en:"Info coming soon"}, cta:{de:"Jetzt bewerben",en:"Apply now"}, link:"https://wa.me/message/3WI32AXRP6ZGJ1" },
       { type:"online", titel:{de:"Inner Office Unternehmer Circle",en:"Inner Office Entrepreneur Circle"}, datum:{de:"bi-weekly montags \u00b7 10:00 & 20:00 Uhr",en:"bi-weekly Mondays \u00b7 10:00 am & 8:00 pm"}, ort:{de:"Online via Zoom",en:"Online via Zoom"}, beschreibung:{de:"Transformative Breathwork-Session online via Zoom.",en:"Transformative breathwork session online via Zoom."}, note:{de:"Jetzt unverbindlich testen. Nur f\u00fcr kurze Zeit.",en:"Try it now, no commitment. Limited time only."}, preis: null, link:"https://robinstolberg.de/inner-office" }
     ];
 
     const events2027 = [
+      { type:"live", titel:{de:"Kurswechsel \u00b7 Tagesretreat Z\u00fcrich",en:"Kurswechsel \u00b7 Day Retreat Zurich"}, datum:{de:"Samstag, 16. Januar 2027 \u00b7 10 bis 18 Uhr",en:"Saturday, January 16, 2027 \u00b7 10 am to 6 pm"}, ort:{de:"JupiterSpace, Z\u00fcrich",en:"JupiterSpace, Zurich"}, preis:null, cta:{de:"Platz sichern",en:"Save your spot"}, link:"https://www.bodymindgrow.com/kurswechsel", partner:true },
       { type:"live", titel:{de:"Workationclub \u00b7 Koh Phangan",en:"Workation Club \u00b7 Koh Phangan"}, datum:{de:"31. Januar bis 9. Februar 2027",en:"January 31 \u2013 February 9, 2027"}, ort:{de:"Koh Phangan, Thailand",en:"Koh Phangan, Thailand"}, preis:{de:"Infos folgen",en:"Info coming soon"}, cta:{de:"Interesse melden",en:"Register interest"}, link:"#ev27-form", internal:true, partner:true },
-      { type:"live", titel:{de:"M\u00e4nner Retreat \u00b7 Sahara",en:"Men's Retreat \u00b7 Sahara"}, datum:{de:"26. Februar bis 6. M\u00e4rz 2027",en:"February 26 \u2013 March 6, 2027"}, ort:{de:"Marokko, ab Marrakesch",en:"Morocco, from Marrakesh"}, preis:{de:"Infos folgen",en:"Info coming soon"}, cta:{de:"Mehr Infos",en:"More info"}, link:"https://www.bodymindgrow.com/das-m%C3%A4nner-retreat", partner:true },
+      { type:"live", titel:{de:"M\u00e4nner Retreat \u00b7 Sahara",en:"Men's Retreat \u00b7 Sahara"}, datum:{de:"27. Februar bis 6. M\u00e4rz 2027",en:"February 27 \u2013 March 6, 2027"}, ort:{de:"Marokko, ab Marrakesch",en:"Morocco, from Marrakesh"}, preis:{de:"Infos folgen",en:"Info coming soon"}, cta:{de:"Mehr Infos",en:"More info"}, link:"https://www.bodymindgrow.com/das-m%C3%A4nner-retreat", partner:true },
       { type:"live", titel:{de:"Innerstellar \u00b7 Plant Medicine Retreat",en:"Innerstellar \u00b7 Plant Medicine Retreat"}, datum:{de:"21. bis 27. Juni 2027",en:"June 21\u201327, 2027"}, ort:{de:"Holland",en:"Holland"}, preis:{de:"Infos folgen",en:"Info coming soon"}, cta:{de:"Interesse melden",en:"Register interest"}, link:"#ev27-form", internal:true },
       { type:"live", titel:{de:"Men's Intensive mit Alex Wirthl",en:"Men's Intensive with Alex Wirthl"}, datum:{de:"3. bis 5. September 2027",en:"September 3\u20135, 2027"}, ort:{de:"Wermelskirchen, Deutschland",en:"Wermelskirchen, Germany"}, preis:{de:"Infos folgen",en:"Info coming soon"}, cta:{de:"Mehr Infos",en:"More info"}, link:"https://www.alexwirthl.com/intensive", partner:true },
       { type:"live", titel:{de:"Sahara Retreat mit Breathwork",en:"Sahara Retreat with Breathwork"}, datum:{de:"30. Oktober bis 6. November 2027",en:"October 30 \u2013 November 6, 2027"}, ort:{de:"Marokko, W\u00fcste bei M'hamid",en:"Morocco, desert near M'hamid"}, preis:{de:"Infos folgen",en:"Info coming soon"}, cta:{de:"Mehr Infos",en:"More info"}, link:"https://www.bodymindgrow.com/november-retreat-2027", partner:true }
@@ -1939,7 +1939,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
       const list27 = document.getElementById('event-list-2027');
       if (list27) list27.innerHTML = events2027.map(cardHtml).join('') + foot(events2027);
       const sel = document.getElementById('ev27-event');
-      if (sel) sel.innerHTML = events2027.filter(ev => ev.internal).map(ev => `<option>${esc(t(ev.titel))}</option>`).join('');
+      if (sel) sel.innerHTML = events2027.map(ev => `<option>${esc(t(ev.titel))}</option>`).join('') + `<option>${L === 'en' ? 'General question' : 'Allgemeine Frage'}</option>`;
     }
     renderEvents();
     (function(){
@@ -1947,9 +1947,11 @@ html, body { overflow-x: hidden; overflow-x: clip; }
       const sel = document.getElementById('ev27-event');
       if (list27) list27.addEventListener('click', (e) => {
         const a = e.target.closest('a[href="#ev27-form"]');
-        if (!a) return;
-        const idx = Array.from(list27.querySelectorAll('a[href="#ev27-form"]')).indexOf(a);
-        if (sel && idx > -1) sel.selectedIndex = idx;
+        if (!a || !sel) return;
+        const h = a.closest('.event-card') && a.closest('.event-card').querySelector('.event-title');
+        const name = h ? h.textContent.replace('*','').trim() : '';
+        const i = Array.from(sel.options).findIndex(o => o.textContent.trim() === name);
+        if (i > -1) sel.selectedIndex = i;
       });
       document.querySelectorAll('.ev-tab').forEach(tb => tb.addEventListener('click', () => {
         document.querySelectorAll('.ev-tab').forEach(x => x.classList.toggle('is-active', x === tb));
@@ -1959,7 +1961,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
       if (f27) f27.addEventListener('submit', (e) => {
         e.preventDefault();
         const f = new FormData(f27);
-        const text = encodeURIComponent(`Hey Robin, ich bin interessiert an: ${f.get('event')}\n\nName: ${f.get('name')}\nE-Mail: ${f.get('email')}\nNummer: ${f.get('nummer')}`);
+        const frage = (f.get('frage') || '').toString().trim();
+        const text = encodeURIComponent(`Hey Robin, ich bin interessiert an: ${f.get('event')}\n\nName: ${f.get('name')}\nE-Mail: ${f.get('email')}\nNummer: ${f.get('nummer')}` + (frage ? `\n\nMeine Frage: ${frage}` : ''));
         window.open(`https://wa.me/66933671848?text=${text}`, '_blank');
       });
     })();
