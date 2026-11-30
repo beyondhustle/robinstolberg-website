@@ -1590,24 +1590,10 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   <section id="event">
     <div class="event-layout">
       <div class="event-left-col">
-      <div class="ev-tabs" role="tablist">
-        <button type="button" class="ev-tab is-active" data-panel="2026"><span class="ev-tab-k">2026</span><span class="ev-tab-t" data-en="Upcoming Events">Nächste Events</span></button>
-        <button type="button" class="ev-tab" data-panel="2027"><span class="ev-tab-k">2027</span><span class="ev-tab-t" data-en="Retreats &amp; Journeys">Retreats &amp; Reisen</span></button>
+      <div class="ev-tabs" role="tablist" style="grid-template-columns:1fr">
+        <button type="button" class="ev-tab is-active" data-panel="2027"><span class="ev-tab-k">2027</span><span class="ev-tab-t" data-en="Retreats &amp; Journeys">Retreats &amp; Reisen</span></button>
       </div>
-      <div class="ev-panel" data-panel="2026">
-      <div id="event-list" class="event-list reveal"></div>
-      <div class="event-nl-inline">
-        <p class="evnl-inline-label" data-en="Don't want to miss any events?">Du willst keine Events mehr verpassen?</p>
-        <p class="evnl-inline-sub" data-en="Be the first to get access to new events and exclusive offers.">Erhalte als Erster Zugang zu neuen Events und exklusiven Angeboten.</p>
-        <form id="evnl-form" action="https://sendfox.com/form/1vvlkz/1j9ejz" method="POST" class="evnl-form">
-          <input type="email" name="email" placeholder="Deine E-Mail-Adresse" data-en-placeholder="Your email address" required aria-label="E-Mail">
-          <button type="submit" class="btn" data-en="Sign up">Eintragen</button>
-        </form>
-        <div id="evnl-sent" style="display:none; color:#B8925A; font-size:12px; font-weight:500; padding:6px 0;" data-en="♥ You're in! Check your inbox.">♥ Du bist dabei! Schau in dein Postfach.</div>
-        <p class="evnl-privacy" data-en="No spam. Unsubscribe anytime.">Kein Spam. Abmeldung jederzeit möglich.</p>
-      </div>
-      </div>
-      <div class="ev-panel" data-panel="2027" hidden>
+      <div class="ev-panel" data-panel="2027">
         <div id="event-list-2027" class="event-list"></div>
         <form id="ev27-form" class="ev27-form">
           <p class="event-group-label" data-en="Register interest">Interesse melden</p>
@@ -1621,6 +1607,16 @@ html, body { overflow-x: hidden; overflow-x: clip; }
           <button type="submit" class="btn" data-en="I'm interested">Ich bin interessiert</button>
           <p class="evnl-privacy" data-en="Your details are sent directly as a message to Robin's business WhatsApp.">Deine Angaben werden direkt als Nachricht an Robins Business WhatsApp gesendet.</p>
         </form>
+      <div class="event-nl-inline" style="margin-top:28px">
+        <p class="evnl-inline-label" data-en="Don't want to miss any events?">Du willst keine Events mehr verpassen?</p>
+        <p class="evnl-inline-sub" data-en="Be the first to get access to new events and exclusive offers.">Erhalte als Erster Zugang zu neuen Events und exklusiven Angeboten.</p>
+        <form id="evnl-form" action="https://sendfox.com/form/1vvlkz/1j9ejz" method="POST" class="evnl-form">
+          <input type="email" name="email" placeholder="Deine E-Mail-Adresse" data-en-placeholder="Your email address" required aria-label="E-Mail">
+          <button type="submit" class="btn" data-en="Sign up">Eintragen</button>
+        </form>
+        <div id="evnl-sent" style="display:none; color:#B8925A; font-size:12px; font-weight:500; padding:6px 0;" data-en="♥ You're in! Check your inbox.">♥ Du bist dabei! Schau in dein Postfach.</div>
+        <p class="evnl-privacy" data-en="No spam. Unsubscribe anytime.">Kein Spam. Abmeldung jederzeit möglich.</p>
+      </div>
       </div>
       </div><!-- end event-left-col -->
       <div class="phone-mockup reveal">
@@ -1886,7 +1882,6 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   <script>
     let currentLang = 'de';
     const events = [
-      { type:"live", titel:{de:"Plant Medicine Retreat \u00b7 Holland",en:"Plant Medicine Retreat \u00b7 Holland"}, datum:{de:"4. bis 6. Dezember 2026 (noch 1 Platz frei)",en:"December 4\u20136, 2026 (1 spot left)"}, ort:{de:"Holland",en:"Holland"}, preis:{de:"Infos folgen",en:"Info coming soon"}, cta:{de:"Jetzt bewerben",en:"Apply now"}, link:"https://wa.me/message/3WI32AXRP6ZGJ1" },
       { type:"online", titel:{de:"Inner Office Unternehmer Circle",en:"Inner Office Entrepreneur Circle"}, datum:{de:"bi-weekly montags \u00b7 10:00 & 20:00 Uhr",en:"bi-weekly Mondays \u00b7 10:00 am & 8:00 pm"}, ort:{de:"Online via Zoom",en:"Online via Zoom"}, beschreibung:{de:"Transformative Breathwork-Session online via Zoom.",en:"Transformative breathwork session online via Zoom."}, note:{de:"Jetzt unverbindlich testen. Nur f\u00fcr kurze Zeit.",en:"Try it now, no commitment. Limited time only."}, preis: null, link:"https://robinstolberg.de/inner-office" }
     ];
 
