@@ -477,9 +477,9 @@
     .ev27-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
     .ev27-field{display:flex;flex-direction:column;gap:7px}
     .ev27-field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,239,228,.45)}
-    .ev27-field input,.ev27-field select{padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;border-radius:2px;outline:none}
+    .ev27-field input,.ev27-field select,.ev27-field textarea{padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;border-radius:2px;outline:none}
     .ev27-field select option{color:#161510}
-    .ev27-field input:focus,.ev27-field select:focus{border-color:var(--terra)}
+    .ev27-field input:focus,.ev27-field select:focus,.ev27-field textarea:focus{border-color:var(--terra)}
     .ev27-form .btn{align-self:flex-start;margin-top:4px}
     @media (max-width:600px){.ev27-row{grid-template-columns:1fr}.ev27-form .btn{align-self:stretch;text-align:center}}
     .evnl-form {
@@ -1599,14 +1599,15 @@ html, body { overflow-x: hidden; overflow-x: clip; }
       <div class="ev-panel" data-panel="2027">
         <div id="event-list-2027" class="event-list"></div>
         <form id="ev27-form" class="ev27-form">
-          <p class="event-group-label" data-en="Register interest">Interesse melden</p>
-          <p class="ev27-sub" data-en="Sign up and you'll get the info directly via WhatsApp as soon as registration opens.">Trag dich ein und du bekommst die Infos direkt per WhatsApp, sobald die Anmeldung öffnet.</p>
+          <p class="event-group-label" data-en="Interest or questions">Interesse oder Fragen</p>
+          <p class="ev27-sub" data-en="Interested in a retreat or have a question? Leave your details and I'll get back to you personally via WhatsApp.">Du interessierst dich für ein Retreat oder hast eine Frage? Trag dich ein, dann melde ich mich persönlich per WhatsApp bei dir.</p>
           <div class="ev27-field"><label for="ev27-event">Event</label><select id="ev27-event" name="event"></select></div>
           <div class="ev27-row">
             <div class="ev27-field"><label for="ev27-name" data-en="First &amp; last name">Vor- &amp; Nachname</label><input id="ev27-name" name="name" type="text" required></div>
             <div class="ev27-field"><label for="ev27-email">E-Mail</label><input id="ev27-email" name="email" type="email" required></div>
           </div>
           <div class="ev27-field"><label for="ev27-nummer" data-en="WhatsApp number">WhatsApp Nummer</label><input id="ev27-nummer" name="nummer" type="tel" required></div>
+          <div class="ev27-field"><label for="ev27-frage" data-en="Your question (optional)">Deine Frage (optional)</label><textarea id="ev27-frage" name="frage" rows="3"></textarea></div>
           <button type="submit" class="btn" data-en="I'm interested">Ich bin interessiert</button>
           <p class="evnl-privacy" data-en="Your details are sent directly as a message to Robin's business WhatsApp.">Deine Angaben werden direkt als Nachricht an Robins Business WhatsApp gesendet.</p>
         </form>
@@ -1938,7 +1939,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
       const list27 = document.getElementById('event-list-2027');
       if (list27) list27.innerHTML = events2027.map(cardHtml).join('') + foot(events2027);
       const sel = document.getElementById('ev27-event');
-      if (sel) sel.innerHTML = events2027.filter(ev => ev.internal).map(ev => `<option>${esc(t(ev.titel))}</option>`).join('');
+      if (sel) sel.innerHTML = events2027.map(ev => `<option>${esc(t(ev.titel))}</option>`).join('') + `<option>${L === 'en' ? 'General question' : 'Allgemeine Frage'}</option>`;
     }
     renderEvents();
     (function(){
@@ -1946,9 +1947,11 @@ html, body { overflow-x: hidden; overflow-x: clip; }
       const sel = document.getElementById('ev27-event');
       if (list27) list27.addEventListener('click', (e) => {
         const a = e.target.closest('a[href="#ev27-form"]');
-        if (!a) return;
-        const idx = Array.from(list27.querySelectorAll('a[href="#ev27-form"]')).indexOf(a);
-        if (sel && idx > -1) sel.selectedIndex = idx;
+        if (!a || !sel) return;
+        const h = a.closest('.event-card') && a.closest('.event-card').querySelector('.event-title');
+        const name = h ? h.textContent.replace('*','').trim() : '';
+        const i = Array.from(sel.options).findIndex(o => o.textContent.trim() === name);
+        if (i > -1) sel.selectedIndex = i;
       });
       document.querySelectorAll('.ev-tab').forEach(tb => tb.addEventListener('click', () => {
         document.querySelectorAll('.ev-tab').forEach(x => x.classList.toggle('is-active', x === tb));
@@ -1958,7 +1961,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
       if (f27) f27.addEventListener('submit', (e) => {
         e.preventDefault();
         const f = new FormData(f27);
-        const text = encodeURIComponent(`Hey Robin, ich bin interessiert an: ${f.get('event')}\n\nName: ${f.get('name')}\nE-Mail: ${f.get('email')}\nNummer: ${f.get('nummer')}`);
+        const frage = (f.get('frage') || '').toString().trim();
+        const text = encodeURIComponent(`Hey Robin, ich bin interessiert an: ${f.get('event')}\n\nName: ${f.get('name')}\nE-Mail: ${f.get('email')}\nNummer: ${f.get('nummer')}` + (frage ? `\n\nMeine Frage: ${frage}` : ''));
         window.open(`https://wa.me/66933671848?text=${text}`, '_blank');
       });
     })();
