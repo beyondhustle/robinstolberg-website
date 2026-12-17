@@ -234,11 +234,11 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
 
   <section id="session" hidden>
     <div class="wrap">
-      <span class="sec-label">Free Navigation Session</span>
+      <span class="sec-label">Kostenloser Coaching Call</span>
       <h2 class="sec-title" id="session-title">Du trägst eine Entscheidung mit dir rum?</h2>
-      <p class="lead" id="session-text">Dein Atem zeigt, wie viel Druck auf deinem System liegt. In der Navigation Session schauen wir gemeinsam auf die Entscheidung, die dich gerade festhält. Wir reden, und wir atmen. Du gehst mit mehr Klarheit raus.</p>
+      <p class="lead" id="session-text">Dein Atem zeigt, wie viel Druck auf deinem System liegt. Im Coaching Call schauen wir gemeinsam auf die Entscheidung, die dich gerade festhält. Wir reden, und wir atmen. Du gehst mit mehr Klarheit raus.</p>
       <ul class="facts"><li>45 Minuten</li><li>online</li><li>kostenlos</li><li>für Unternehmer und Selbstständige</li></ul>
-      <a href="/private-session" class="btn">Navigation Session anfragen</a>
+      <a href="/private-session" class="btn">Coaching Call anfragen</a>
     </div>
   </section>
 </main>
@@ -320,8 +320,8 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
     sess.hidden = !(alarm || rolle === 'Unternehmer mit Team' || rolle === 'Selbstständig mit Kunden');
     document.getElementById('session-title').textContent = alarm ? 'Lass uns direkt reden.' : 'Du trägst eine Entscheidung mit dir rum?';
     document.getElementById('session-text').textContent = alarm
-      ? 'Bei diesem Wert würde ich nicht allein weitermachen. In der Navigation Session schauen wir in 45 Minuten gemeinsam drauf, was dich gerade so unter Druck setzt und was dein nächster Schritt ist. Wir reden, und wir atmen.'
-      : 'Dein Atem zeigt, wie viel Druck auf deinem System liegt. In der Navigation Session schauen wir gemeinsam auf die Entscheidung, die dich gerade festhält. Wir reden, und wir atmen. Du gehst mit mehr Klarheit raus.';
+      ? 'Bei diesem Wert würde ich nicht allein weitermachen. Im Coaching Call schauen wir in 45 Minuten gemeinsam drauf, was dich gerade so unter Druck setzt und was dein nächster Schritt ist. Wir reden, und wir atmen.'
+      : 'Dein Atem zeigt, wie viel Druck auf deinem System liegt. Im Coaching Call schauen wir gemeinsam auf die Entscheidung, die dich gerade festhält. Wir reden, und wir atmen. Du gehst mit mehr Klarheit raus.';
     res.scrollIntoView({behavior:'smooth', block:'start'}); res.focus({preventScroll:true});
   }
 })();
