@@ -83,11 +83,12 @@ Der Kaufbutton verweist auf den Stripe Payment Link https://buy.stripe.com/cNi9A
 
 ## Kopf gegen Bauch (robinstolberg.de/kopf-gegen-bauch)
 
-Verkaufsseite für den Audiokurs, 147 Euro, Verkaufsfenster 5. bis 11. Januar 2027.
+Verkaufsseite für den Audiokurs, 147 Euro, Stripe Payment Link https://buy.stripe.com/eVqcN65Faabj11A06f67S02 (Produkt prod_VpmNHxP16F5x1E), Verkaufsfenster 5. bis 11. Januar 2027.
 Fenster und Kauflink stehen als Konstanten unten im Skript von `kopf-gegen-bauch/index.html` (OEFFNET, SCHLIESST, STRIPE_LINK).
 Außerhalb des Fensters zeigt die Seite automatisch eine Warteliste. Vorschau: `?zustand=offen`, `?zustand=bald`, `?zustand=zu`.
 Warteliste läuft über `/api/workshop` mit dem Schlüssel `warteliste-kopf-gegen-bauch` (eigener Tag in SendFox, nicht "workshop").
-Die Kursseite für Käufer liegt NICHT hier, sondern in einem eigenen Netlify Projekt mit geheimer Adresse (wie die Danke Seite vom BreathWorking Space).
+Nach dem Kauf zeigt Stripe vorerst den Link zum Drive Ordner. Später: eigene Kursseite in einem separaten Netlify Projekt mit geheimer Adresse (wie die Danke Seite vom BreathWorking Space), nie in diesem Repository.
+Nach dem 11. Januar den Payment Link in Stripe deaktivieren (er zeigt dann einen Hinweis auf die Warteliste).
 
 ## Offene Punkte
 

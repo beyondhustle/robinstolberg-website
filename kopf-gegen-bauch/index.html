@@ -347,7 +347,7 @@ body[data-zustand=offen] .actions[data-show~=offen], body[data-zustand=bald] .ac
         <div class="price"><strong>147 €</strong><span>einmalig</span></div>
         <a class="btn js-kaufen" href="#angebot">Jetzt kaufen</a>
         <p class="note">Nur bis Montag, 11. Januar, 23:59 Uhr. Danach schließe ich den Kurs wieder.</p>
-        <small>Sichere Zahlung über Stripe. Nach dem Kauf landest du direkt auf deiner Kursseite. Speicher sie dir am besten gleich ab.</small>
+        <small>Sichere Zahlung über Stripe. Nach dem Kauf siehst du sofort den Link zu allen Folgen, Sessions und PDFs.</small>
       </div>
 
       <div class="card" data-show="bald zu">
@@ -374,7 +374,7 @@ body[data-zustand=offen] .actions[data-show~=offen], body[data-zustand=bald] .ac
       <h2>Gut zu wissen</h2>
       <div class="list">
         <details><summary>Brauche ich Erfahrung mit Breathwork?</summary><p>Nein. Ich erkläre dir jede Übung in den Folgen, und in den Sessions führe ich dich Schritt für Schritt. Du brauchst Kopfhörer, einen ruhigen Platz und Zeit.</p></details>
-        <details><summary>Wie bekomme ich Zugang?</summary><p>Direkt nach der Zahlung landest du auf deiner Kursseite mit allen Folgen, Sessions und PDFs. Den Link bekommst du zusätzlich per Mail. Du kannst alles im Browser hören oder herunterladen.</p></details>
+        <details><summary>Wie bekomme ich Zugang?</summary><p>Direkt nach der Zahlung siehst du den Link zu allen Folgen, Sessions und PDFs. Du kannst alles online hören oder herunterladen.</p></details>
         <details><summary>Wie lange habe ich Zugang?</summary><p>Dauerhaft. Du kannst die Folgen und Sessions so oft hören, wie du willst, auch bei deiner nächsten schweren Entscheidung.</p></details>
         <details><summary>Wie läuft der Coaching Call?</summary><p>Nach dem Kauf bekommst du einen Link, über den du dir einen Termin mit mir buchst. Am besten, wenn du bis Folge 4 gehört hast. Dann schauen wir zusammen auf deine Entscheidung.</p></details>
         <details><summary>Warum kann ich den Kurs nur eine Woche kaufen?</summary><p>Ich öffne den Kurs in Runden. So kann ich mir für die Coaching Calls wirklich Zeit nehmen. Wenn du diese Runde verpasst, trag dich auf die Warteliste ein.</p></details>
@@ -407,7 +407,7 @@ body[data-zustand=offen] .actions[data-show~=offen], body[data-zustand=bald] .ac
   var OEFFNET   = new Date('2027-01-05T00:00:00+01:00');
   var SCHLIESST = new Date('2027-01-11T23:59:59+01:00');
   // Stripe Payment Link hier eintragen, sobald er angelegt ist:
-  var STRIPE_LINK = '';
+  var STRIPE_LINK = 'https://buy.stripe.com/eVqcN65Faabj11A06f67S02';
   var WARTELISTE = 'warteliste-kopf-gegen-bauch';
 
   var q = new URLSearchParams(location.search).get('zustand');
