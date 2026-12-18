@@ -31,15 +31,23 @@ section{padding:96px 72px}
 @media (max-width:960px){section{padding:64px 24px}}
 
 /* HERO */
-#hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;background:#000;padding:140px 72px 80px}
-#hero::before{content:'';position:absolute;inset:0;background:url('assets/gipfel-nebelmeer.webp') center/cover}
-#hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,21,15,.55) 0%,rgba(23,21,15,.75) 60%,rgba(23,21,15,.92) 100%)}
-.hero-inner{position:relative;z-index:1;max-width:680px}
-.hero-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra-l);font-weight:600;margin-bottom:22px}
-.hero-kicker{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,2.2vw,26px);color:var(--terra-l);margin-bottom:14px;line-height:1.3}
-.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,76px);font-weight:500;line-height:1.08;color:var(--cream);margin-bottom:26px}
-.hero-sub{font-size:18px;font-weight:300;color:rgba(245,239,228,.8);max-width:560px;line-height:1.75;margin-bottom:36px}
-@media (max-width:960px){#hero{padding:120px 24px 56px}}
+#hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;background:var(--cream);padding:0;align-items:stretch}
+.hero-inner{max-width:640px;padding:150px 56px 80px 72px;align-self:center}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:heroZoom 14s ease-out both}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--cream) 0%,rgba(245,239,228,0) 22%)}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:22px}
+.hero-kicker{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,2.2vw,26px);color:var(--terra);margin-bottom:14px;line-height:1.3}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5.4vw,76px);font-weight:500;line-height:1.08;color:var(--text);margin-bottom:26px}
+.hero-sub{font-size:18px;font-weight:300;color:#4A3C2E;max-width:520px;line-height:1.75;margin-bottom:36px}
+.hero-inner>*{opacity:0;transform:translateY(18px);animation:heroUp .9s ease forwards}
+.hero-inner>*:nth-child(1){animation-delay:.15s}.hero-inner>*:nth-child(2){animation-delay:.3s}.hero-inner>*:nth-child(3){animation-delay:.45s}.hero-inner>*:nth-child(4){animation-delay:.6s}.hero-inner>*:nth-child(5){animation-delay:.75s}
+@keyframes heroUp{to{opacity:1;transform:none}}
+@media (max-width:960px){#hero{grid-template-columns:1fr;min-height:auto}.hero-img{order:-1;height:62vh;margin-top:60px}.hero-img::after{background:linear-gradient(0deg,var(--cream) 0%,rgba(245,239,228,0) 30%)}.hero-inner{padding:8px 24px 56px}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal,.hero-inner>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.hero-img img{animation:none}}
 
 /* FÜR WEN */
 #fuer-wen{background:var(--cream)}
@@ -195,6 +203,7 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
     <p class="hero-sub" data-en="In 45 minutes we look together at what's holding you back. We talk, and we breathe. You leave with more clarity than you came in with.">In 45 Minuten schauen wir gemeinsam drauf, was dich festhält. Wir reden, und wir atmen. Du gehst mit mehr Klarheit raus, als du reingekommen bist.</p>
     <a href="#anfrage" class="btn" data-en="Free coaching call">Kostenloser Coaching Call</a>
   </div>
+  <div class="hero-img"><img src="assets/coaching-hero.webp" alt="Robin Stolberg im 1:1 Coaching" width="1000" height="1188" fetchpriority="high"></div>
 </section>
 
 <section id="fuer-wen">
@@ -202,9 +211,9 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
   <h2 class="sec-title" data-en="You've built a lot. And yet something is missing.">Du hast viel aufgebaut. Und trotzdem fehlt was.</h2>
   <p class="fw-sub" data-en="For entrepreneurs, founders and leaders who are ready to change something.">Für Unternehmer, Gründer und Führungskräfte, die bereit sind, etwas zu verändern.</p>
   <div class="kd-grid">
-    <div class="kd-card"><img src="assets/kennst-kopf.webp" alt="Robin Stolberg mit den Fingern an den Schläfen" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="You only live in your head.">Du bist nur noch im Kopf.</p><p class="kd-p" data-en="You lie awake at night with your thoughts circling around your business. You overthink, and even on vacation you can't really switch off.">Du liegst nachts wach, und die Gedanken drehen sich ums Business. Du grübelst, und selbst im Urlaub kannst du nicht richtig abschalten.</p></div></div>
-    <div class="kd-card"><img src="assets/kennst-feuer.webp" alt="Robin Stolberg am Zeremonienfeuer" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="The fire you started with is gone.">Das Feuer vom Anfang ist weg.</p><p class="kd-p" data-en="You used to burn for your business. Today you function, push through and keep hustling. You keep putting decisions off.">Du hast mal für dein Business gebrannt. Heute funktionierst du, hältst durch und hustlest weiter. Entscheidungen schiebst du vor dir her.</p></div></div>
-    <div class="kd-card"><img src="assets/kennst-gespraech.webp" alt="Robin Stolberg im Gespräch" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="You keep yourself distracted.">Du lenkst dich ab.</p><p class="kd-p" data-en="As long as the laptop is open, you don't have to feel your anger or your grief. So it stays open.">Solange der Laptop offen ist, musst du deine Wut nicht spüren oder deine Trauer. Also bleibt er offen.</p></div></div>
+    <div class="kd-card reveal" style="transition-delay:0.00s"><img src="assets/kennst-kopf.webp" alt="Robin Stolberg mit den Fingern an den Schläfen" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="You only live in your head.">Du bist nur noch im Kopf.</p><p class="kd-p" data-en="You lie awake at night with your thoughts circling around your business. You overthink, and even on vacation you can't really switch off.">Du liegst nachts wach, und die Gedanken drehen sich ums Business. Du grübelst, und selbst im Urlaub kannst du nicht richtig abschalten.</p></div></div>
+    <div class="kd-card reveal" style="transition-delay:0.12s"><img src="assets/kennst-feuer.webp" alt="Robin Stolberg am Zeremonienfeuer" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="The fire you started with is gone.">Das Feuer vom Anfang ist weg.</p><p class="kd-p" data-en="You used to burn for your business. Today you function, push through and keep hustling. You keep putting decisions off.">Du hast mal für dein Business gebrannt. Heute funktionierst du, hältst durch und hustlest weiter. Entscheidungen schiebst du vor dir her.</p></div></div>
+    <div class="kd-card reveal" style="transition-delay:0.24s"><img src="assets/kennst-gespraech.webp" alt="Robin Stolberg im Gespräch" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="You keep yourself distracted.">Du lenkst dich ab.</p><p class="kd-p" data-en="As long as the laptop is open, you don't have to feel your anger or your grief. So it stays open.">Solange der Laptop offen ist, musst du deine Wut nicht spüren oder deine Trauer. Also bleibt er offen.</p></div></div>
   </div>
   <div class="kd-cta">
     <a href="#anfrage" class="btn" data-en="Free coaching call">Kostenloser Coaching Call</a>
@@ -242,32 +251,32 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
   <h2 class="sec-title" data-en="The longest journey in the world: from the head to the heart.">Die längste Reise der Welt: vom Kopf ins Herz.</h2>
   <p class="bg-intro" data-en="4 months, 1:1. For 8 years I've been walking this path with entrepreneurs, founders and leaders, more than 500 people so far. It can feel exhausting at times. That's why we talk openly, and you get honest with yourself again.">4 Monate, 1:1. Seit 8 Jahren begleite ich Unternehmer, Gründer und Führungskräfte auf diesem Weg, über 500 Menschen bisher. Der Weg kann sich anstrengend anfühlen. Deshalb reden wir offen darüber, und du wirst wieder ehrlich zu dir selbst.</p>
   <div class="bg-grid">
-    <div class="bg-card">
+    <div class="bg-card reveal" style="transition-delay:0.00s">
       <p class="bg-m" data-en="MONTH 1">MONAT 1</p>
       <p class="bg-t" data-en="Where do you really stand?">Wo stehst du wirklich?</p>
       <p class="bg-p" data-en="First we look at where your body and your nervous system stand right now. What does your day look like, how do you live? Your lifestyle shapes how you think, feel and act.">Zuerst schauen wir, wo dein Körper und dein Nervensystem gerade stehen. Wie sieht dein Alltag aus, wie lebst du? Dein Lifestyle bestimmt, wie du denkst, fühlst und handelst.</p>
       <p class="bg-p" data-en="With breath and nervous system tests we measure where you start, and work on your BOLT score with the Oxygen Advantage method. From day one we talk, feel and go into the body, with sessions, music and frequencies.">Mit Atemtests und Nervensystemtests messen wir, wo du startest, und arbeiten nach der Oxygen Advantage Methode an deinem BOLT Score. Von Anfang an reden wir, fühlen und gehen in den Körper, mit Sessions, Musik und Frequenzen.</p>
     </div>
-    <div class="bg-card">
+    <div class="bg-card reveal" style="transition-delay:0.12s">
       <p class="bg-m" data-en="MONTH 2">MONAT 2</p>
       <p class="bg-t" data-en="Your head fights back">Dein Kopf wehrt sich</p>
       <p class="bg-p" data-en="Now the shadows come up. Your body is learning a new reality, and your head fights it. It wants to brush it all off, finds reasons to postpone the call and resists with everything it has.">Jetzt kommen die Schatten hoch. Dein Körper lernt gerade eine neue Realität, und dein Kopf kämpft dagegen. Er will das Ganze abtun, findet Gründe, den Call zu verschieben, und wehrt sich mit allem, was er hat.</p>
       <p class="bg-p" data-en="I prepare you for this. With transformative breathwork, your feelings and old patterns finally get room to express themselves.">Darauf bereite ich dich vor. Mit transformativer Atmung bekommen deine Gefühle und alten Muster endlich Raum, sich auszudrücken.</p>
     </div>
-    <div class="bg-card">
+    <div class="bg-card reveal" style="transition-delay:0.24s">
       <p class="bg-m" data-en="MONTH 3">MONAT 3</p>
       <p class="bg-t" data-en="Turning the tables">Den Spieß umdrehen</p>
       <p class="bg-p" data-en="Until now you've fitted your life around your business. Now you fit your business around your life.">Bisher hast du dein Leben ans Business angepasst. Jetzt passt du dein Business an dein Leben an.</p>
       <p class="bg-p" data-en="So we look at your old habits: How do you show up in relationships, in business, how do you treat yourself? We work on your self talk and build your own spiritual practice.">Dafür schauen wir auf deine alten Gewohnheiten: Wie bist du in Beziehungen unterwegs, wie im Business, wie gehst du mit dir selbst um? Wir arbeiten an deinem Self Talk und bauen deine eigene spirituelle Praxis auf.</p>
     </div>
-    <div class="bg-card">
+    <div class="bg-card reveal" style="transition-delay:0.00s">
       <p class="bg-m" data-en="MONTH 4">MONAT 4</p>
       <p class="bg-t" data-en="Your own path">Dein eigener Weg</p>
       <p class="bg-p" data-en="Now it's about staying on this path on your own. I don't want to create dependence. Many find something bigger in this phase, a legacy, something they want to pass on.">Jetzt geht es darum, dass du allein auf diesem Weg bleibst. Ich will keine Abhängigkeit schaffen. Viele finden in dieser Phase etwas Größeres, eine Legacy, etwas, das sie weitergeben wollen.</p>
       <p class="bg-p" data-en="One entrepreneur closed his old business, which made him money but not happy, and started something that opens his heart.">Ein Unternehmer hat sein altes Business an den Nagel gehängt, das ihm Geld gebracht hat, aber kein Glück, und etwas angefangen, bei dem sein Herz aufgeht.</p>
     </div>
   </div>
-  <div class="bg-incl">
+  <div class="bg-incl reveal">
     <h3 data-en="What's included">Was dazugehört</h3>
     <ul>
       <li><span class="br-dot"></span><span data-en="A 1:1 call with me every two weeks">Alle zwei Wochen ein 1:1 Call mit mir</span></li>
@@ -280,7 +289,7 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
 </section>
 
 <section id="vertraulich">
-  <div class="vt-wrap">
+  <div class="vt-wrap reveal">
     <span class="sec-label dark-label" data-en="CONFIDENTIAL">VERTRAULICH</span>
     <h2 class="dark-title" data-en="What we talk about stays between us.">Was wir besprechen, bleibt bei uns.</h2>
     <p class="vt-p" data-en="I work with CEOs and founders who lead many employees, with people in the public eye and in politics. Here you can show up with everything that's going on for you. None of it is carried into the public.">Ich arbeite mit CEOs und Gründern, die viele Mitarbeiter führen, mit Menschen, die in der Öffentlichkeit stehen, und mit Menschen aus der Politik. Hier darfst du dich mit allen deinen Themen zeigen. Nichts davon wird in die Öffentlichkeit getragen.</p>
@@ -291,17 +300,17 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
   <span class="sec-label dark-label" data-en="CLIENTS">KLIENTEN</span>
   <h2 class="dark-title" data-en="What others say.">Was andere sagen.</h2>
   <div class="vid-grid">
-    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="4R8G5qgIKKM" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/4R8G5qgIKKM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
-    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="9puMjd2696k" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/9puMjd2696k/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
-    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="o06XqcS2qvA" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/o06XqcS2qvA/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
-    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="OI3s3lJrySM" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/OI3s3lJrySM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap reveal"><button type="button" class="yt-lite" data-id="4R8G5qgIKKM" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/4R8G5qgIKKM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap reveal"><button type="button" class="yt-lite" data-id="9puMjd2696k" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/9puMjd2696k/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap reveal"><button type="button" class="yt-lite" data-id="o06XqcS2qvA" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/o06XqcS2qvA/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap reveal"><button type="button" class="yt-lite" data-id="OI3s3lJrySM" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/OI3s3lJrySM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
   </div>
   <div class="q-grid">
-    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Overcame blockages that 2.5 years of psychotherapy hadn't resolved. In just two months.&quot;">„Blockaden bewältigt, die nicht mal durch 2,5 Jahre Psychotherapie erreicht wurden. Das in nur zwei Monaten."</p><p class="q-name">Anne Rytzmann</p><p class="q-role">Senior Consultant</p></div>
-    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Self employed for years and suffocating under daily tasks. I went from reacting back to acting.&quot;">„Seit Jahren selbständig und erstickte unter den täglichen Aufgaben. Ich bin aus dem Reagieren wieder ins Agieren gekommen."</p><p class="q-name">Gabriele Prellwitz</p><p class="q-role" data-en="Self employed">Selbständig</p></div>
-    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;I was looking for coaching that goes beyond pure business coaching. I found it here.&quot;">„Ich habe nach einem Coaching gesucht, das über reines Businesscoaching hinausgeht. Dies habe ich hier gefunden."</p><p class="q-name">Inga P.</p></div>
-    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Performance in business and relaxation in everyday life aren't mutually exclusive, they belong together.&quot;">„Performance im Business und Entspannung im Alltag schließen sich nicht aus, sie gehören zusammen."</p><p class="q-name">Sascha Boampong</p><p class="q-role" data-en="Serial Entrepreneur">Mehrfacher Unternehmer</p></div>
-    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Thank you for being someone I can trust with absolutely everything, without being judged.&quot;">„Danke, dass man dir zu 100% alles anvertrauen kann, ohne verurteilt zu werden."</p><p class="q-name">Christoph Barg</p></div>
+    <div class="reveal"><div class="q-bar"></div><p class="q-text" data-en="&quot;Overcame blockages that 2.5 years of psychotherapy hadn't resolved. In just two months.&quot;">„Blockaden bewältigt, die nicht mal durch 2,5 Jahre Psychotherapie erreicht wurden. Das in nur zwei Monaten."</p><p class="q-name">Anne Rytzmann</p><p class="q-role">Senior Consultant</p></div>
+    <div class="reveal"><div class="q-bar"></div><p class="q-text" data-en="&quot;Self employed for years and suffocating under daily tasks. I went from reacting back to acting.&quot;">„Seit Jahren selbständig und erstickte unter den täglichen Aufgaben. Ich bin aus dem Reagieren wieder ins Agieren gekommen."</p><p class="q-name">Gabriele Prellwitz</p><p class="q-role" data-en="Self employed">Selbständig</p></div>
+    <div class="reveal"><div class="q-bar"></div><p class="q-text" data-en="&quot;I was looking for coaching that goes beyond pure business coaching. I found it here.&quot;">„Ich habe nach einem Coaching gesucht, das über reines Businesscoaching hinausgeht. Dies habe ich hier gefunden."</p><p class="q-name">Inga P.</p></div>
+    <div class="reveal"><div class="q-bar"></div><p class="q-text" data-en="&quot;Performance in business and relaxation in everyday life aren't mutually exclusive, they belong together.&quot;">„Performance im Business und Entspannung im Alltag schließen sich nicht aus, sie gehören zusammen."</p><p class="q-name">Sascha Boampong</p><p class="q-role" data-en="Serial Entrepreneur">Mehrfacher Unternehmer</p></div>
+    <div class="reveal"><div class="q-bar"></div><p class="q-text" data-en="&quot;Thank you for being someone I can trust with absolutely everything, without being judged.&quot;">„Danke, dass man dir zu 100% alles anvertrauen kann, ohne verurteilt zu werden."</p><p class="q-name">Christoph Barg</p></div>
   </div>
   <p class="tp-line" data-en="4.9 out of 5 from 98 reviews on Trustpilot.">4,9 von 5 aus 98 Bewertungen auf <a href="https://ch.trustpilot.com/review/robinstolberg.de" target="_blank" rel="noopener">Trustpilot</a>.</p>
 </section>
@@ -419,6 +428,13 @@ document.querySelectorAll('.yt-lite').forEach(function(b){
     b.replaceWith(f);
   });
 });
+
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>

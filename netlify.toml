@@ -43,3 +43,16 @@
   to = "/inner-workshop"
   status = 301
   force = true
+
+# Coaching Call Seite heißt jetzt /coaching. Alte Links auf /private-session landen dort.
+[[redirects]]
+  from = "/private-session"
+  to = "/coaching"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/private-session.html"
+  to = "/coaching"
+  status = 301
+  force = true
