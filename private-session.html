@@ -61,6 +61,20 @@ section{padding:96px 72px}
 @media (max-width:960px){.ablauf-grid{grid-template-columns:1fr;gap:40px}}
 
 
+
+/* KENNST DU DAS */
+#fuer-wen{background:var(--cream)}
+.fw-sub{font-size:17px;font-weight:300;color:#5A4A3A;margin-top:16px;max-width:600px}
+.kd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.kd-card{background:#fff;border:1px solid rgba(26,18,8,.08);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.kd-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.kd-body{padding:26px 26px 30px}
+.kd-t{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;line-height:1.15;margin-bottom:12px}
+.kd-p{font-size:15.5px;font-weight:300;color:#4A3C2E;line-height:1.75}
+.kd-cta{margin-top:44px;display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.kd-cta .fw-note{margin-top:0}
+@media (max-width:960px){.kd-grid{grid-template-columns:1fr}}
+
 /* BEGLEITUNG */
 #begleitung{background:var(--cream)}
 .bg-intro{font-size:18px;font-weight:300;color:#5A4A3A;max-width:620px;margin-top:22px;line-height:1.75}
@@ -182,15 +196,18 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
 </section>
 
 <section id="fuer-wen">
-  <span class="sec-label" data-en="WHO IT'S FOR">FÜR WEN</span>
-  <h2 class="sec-title" data-en="This session is for you if …">Die Session passt zu dir, wenn …</h2>
-  <ul class="fw-list">
-    <li><svg class="fw-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-en="you run your own business.">du ein eigenes Business führst.</span></li>
-    <li><svg class="fw-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-en="you're only in your head and can't really switch off anymore.">du nur noch im Kopf bist und nicht mehr richtig abschalten kannst.</span></li>
-    <li><svg class="fw-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-en="the fire you started with has gone quiet, or a decision has been on the table for weeks.">das Feuer vom Anfang leiser geworden ist oder eine Entscheidung seit Wochen auf dem Tisch liegt.</span></li>
-    <li><svg class="fw-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-en="you're ready to change something.">du bereit bist, dafür etwas zu verändern.</span></li>
-  </ul>
-  <p class="fw-note" data-en="If you'd rather get a feel for it first, the newsletter is the better place to start.">Wenn du erst mal reinschnuppern willst, ist der <a href="index.html#hero">Newsletter</a> der bessere Einstieg.</p>
+  <span class="sec-label" data-en="SOUND FAMILIAR?">KENNST DU DAS?</span>
+  <h2 class="sec-title" data-en="You've built a lot. And yet something is missing.">Du hast viel aufgebaut. Und trotzdem fehlt was.</h2>
+  <p class="fw-sub" data-en="For entrepreneurs, founders and leaders who are ready to change something.">Für Unternehmer, Gründer und Führungskräfte, die bereit sind, etwas zu verändern.</p>
+  <div class="kd-grid">
+    <div class="kd-card"><img src="assets/kennst-kopf.webp" alt="Robin Stolberg mit den Fingern an den Schläfen" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="You only live in your head.">Du bist nur noch im Kopf.</p><p class="kd-p" data-en="You lie awake at night with your thoughts circling around your business. You overthink, and even on vacation you can't really switch off.">Du liegst nachts wach, und die Gedanken drehen sich ums Business. Du grübelst, und selbst im Urlaub kannst du nicht richtig abschalten.</p></div></div>
+    <div class="kd-card"><img src="assets/kennst-feuer.webp" alt="Robin Stolberg am Zeremonienfeuer" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="The fire you started with is gone.">Das Feuer vom Anfang ist weg.</p><p class="kd-p" data-en="You used to burn for your business. Today you function, push through and keep hustling. You keep putting decisions off.">Du hast mal für dein Business gebrannt. Heute funktionierst du, hältst durch und hustlest weiter. Entscheidungen schiebst du vor dir her.</p></div></div>
+    <div class="kd-card"><img src="assets/kennst-gespraech.webp" alt="Robin Stolberg im Gespräch" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="You keep yourself distracted.">Du lenkst dich ab.</p><p class="kd-p" data-en="As long as the laptop is open, you don't have to feel your anger or your grief. So it stays open.">Solange der Laptop offen ist, musst du deine Wut nicht spüren oder deine Trauer. Also bleibt er offen.</p></div></div>
+  </div>
+  <div class="kd-cta">
+    <a href="#anfrage" class="btn" data-en="Free coaching call">Kostenloser Coaching Call</a>
+    <p class="fw-note" data-en="If you'd rather get a feel for it first, the newsletter is the better place to start.">Wenn du erst mal reinschnuppern willst, ist der <a href="index.html#hero">Newsletter</a> der bessere Einstieg.</p>
+  </div>
 </section>
 
 <section id="ablauf">
