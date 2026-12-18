@@ -31,6 +31,12 @@ export const WORKSHOPS = {
   "emotionen-2026-11": "workshop-emotionen-2026-11",
 };
 
+// Wartelisten (z.B. Kopf gegen Bauch Verkaufsseite): Schlüssel -> Tag in SendFox.
+// Diese Einträge bekommen NUR ihren eigenen Tag, nicht den Tag "workshop".
+export const WARTELISTEN = {
+  "warteliste-kopf-gegen-bauch": "warteliste-kopf-gegen-bauch",
+};
+
 let tagCache = null;
 let listCache = null;
 
@@ -101,7 +107,7 @@ export async function handle(req, fetchImpl = fetch) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120) return json(400, { ok: false, error: "email" });
   if (!(await emailZustellbar(email))) return json(400, { ok: false, error: "email" });
   if (!vorname) return json(400, { ok: false, error: "vorname" });
-  if (!WORKSHOPS[workshop]) return json(400, { ok: false, error: "workshop" });
+  if (!WORKSHOPS[workshop] && !WARTELISTEN[workshop]) return json(400, { ok: false, error: "workshop" });
   if (d.einwilligung !== true) return json(400, { ok: false, error: "einwilligung" });
 
   const token = env("SENDFOX_TOKEN");
@@ -115,7 +121,7 @@ export async function handle(req, fetchImpl = fetch) {
     catch (e) { console.error(e.message); return json(500, { ok: false, error: "liste" }); }
   }
 
-  const wanted = ["workshop", WORKSHOPS[workshop]];
+  const wanted = WARTELISTEN[workshop] ? [WARTELISTEN[workshop]] : ["workshop", WORKSHOPS[workshop]];
   let tagIds = [], missing = [];
   try {
     const map = await loadTags(token, fetchImpl);

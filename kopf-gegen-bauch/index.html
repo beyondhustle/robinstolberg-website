@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  Kopf gegen Bauch, Verkaufsseite (Audiokurs)
+  Adresse: robinstolberg.de/kopf-gegen-bauch
+
+  VERKAUFSFENSTER und KAUFLINK stehen ganz unten im Skript (Konstanten OEFFNET, SCHLIESST, STRIPE_LINK).
+  Außerhalb des Fensters zeigt die Seite automatisch die Warteliste statt des Kaufbuttons.
+  Vorschau ohne Datum: ?zustand=offen, ?zustand=bald oder ?zustand=zu an die Adresse hängen.
+
+  Warteliste: /api/workshop mit workshop = "warteliste-kopf-gegen-bauch" (Tag in SendFox).
+  Die Kursseite selbst liegt NICHT in diesem Repository (Repository ist öffentlich).
+-->
+<title>Kopf gegen Bauch · Audiokurs von Robin Stolberg</title>
+<meta name="description" content="Audiokurs für Unternehmer und Selbstständige: Triff die Entscheidung, die du seit Monaten vor dir herschiebst. 6 Folgen, 5 Breathwork und Sound Sessions, Guide als Arbeitsblatt.">
+<link rel="canonical" href="https://robinstolberg.de/kopf-gegen-bauch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Robin Stolberg">
+<meta property="og:title" content="Kopf gegen Bauch · Audiokurs">
+<meta property="og:description" content="So treffen erfolgreiche Unternehmer ihre schwersten Entscheidungen. Im Business und im Leben.">
+<meta property="og:url" content="https://robinstolberg.de/kopf-gegen-bauch/">
+<meta property="og:image" content="https://robinstolberg.de/kopf-gegen-bauch/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  --dark: #17150F; --mid: #1E1C14; --line: #3A342A;
+  --cream: #F5EFE4; --sand: #EFE7DA; --gold: #B8925A; --gold-light: #CFAE78;
+  --muted: #A09280; --soft: #CFC6B8; --ink: #1A1208; --ink-soft: #4A3C2A;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --wrap: 1120px; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--dark); color: var(--cream); font-family: var(--body); font-weight: 300; font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 96px; }
+.label { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin: 0 0 18px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(34px, 5vw, 52px); }
+h2 i, h1 i { color: var(--gold-light); font-weight: 400; }
+h3 { font-size: 26px; line-height: 1.2; }
+p { margin: 0; }
+.lead { font-size: 20px; color: var(--soft); max-width: 60ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--gold); color: var(--dark); text-decoration: none; font-family: var(--body); font-weight: 500; font-size: 15px; letter-spacing: 0.06em; padding: 15px 30px; border-radius: 40px; border: 0; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--line); }
+.btn-ghost:hover { background: var(--mid); }
+
+.top { position: absolute; inset: 0 0 auto; z-index: 3; padding-top: max(24px, env(safe-area-inset-top, 0px)); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 14px; letter-spacing: 0.08em; color: var(--soft); }
+.brand img { width: 34px; }
+.top a.small { font-size: 14px; color: var(--soft); text-decoration: none; }
+
+/* Hero */
+.hero { position: relative; padding-block: 0; min-height: 760px; display: flex; align-items: flex-end; overflow: hidden; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,21,15,0.95) 0%, rgba(23,21,15,0.75) 50%, rgba(23,21,15,0.25) 100%), linear-gradient(0deg, var(--dark) 0%, rgba(23,21,15,0) 40%); }
+.hero .wrap { position: relative; z-index: 2; width: 100%; padding-block: 170px 88px; }
+.hero h1 { font-size: clamp(60px, 11vw, 124px); line-height: 0.95; }
+.hero .lead { margin-top: 26px; max-width: 36ch; font-size: 21px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 36px; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 40px; font-size: 14px; color: var(--muted); letter-spacing: 0.04em; }
+.meta span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 10px; vertical-align: middle; }
+.window { width: fit-content; margin-top: 28px; font-size: 14px; letter-spacing: 0.06em; color: var(--gold-light); border: 1px solid var(--line); border-radius: 40px; padding: 8px 18px; background: rgba(23,21,15,0.6); }
+
+/* Ausgangslage */
+.problem .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+.problem ul { list-style: none; padding: 0; margin: 0; }
+.problem li { padding: 18px 0; border-top: 1px solid var(--line); color: var(--soft); display: flex; gap: 18px; }
+.problem li b { font-weight: 500; color: var(--muted); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; min-width: 86px; padding-top: 5px; }
+.turn { margin-top: 32px; font-family: var(--display); font-size: 30px; font-style: italic; line-height: 1.3; color: var(--gold-light); }
+.problem .after { margin-top: 18px; color: var(--soft); max-width: 52ch; }
+
+/* Framework */
+.framework { background: var(--sand); color: var(--ink); }
+.framework .label { color: #6E5229; }
+.framework h2 i { color: #8A6634; }
+.framework .lead { color: var(--ink-soft); margin-top: 18px; }
+.framework figure { margin: 48px 0 0; }
+.framework figure img { border-radius: 14px; width: 100%; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+.step { border-top: 1px solid #C2B39D; padding-top: 20px; }
+.step .n { font-family: var(--display); font-size: 30px; color: #6E5229; line-height: 1; }
+.step h3 { margin-top: 10px; color: var(--ink); }
+.step p { margin-top: 8px; font-size: 16px; color: var(--ink-soft); line-height: 1.6; }
+
+/* Inhalte */
+.contents .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
+.ep { display: grid; grid-template-columns: 90px 1fr auto; gap: 6px 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.ep:last-child { border-bottom: 1px solid var(--line); }
+.ep .no { font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); padding-top: 8px; }
+.ep h3 { font-size: 26px; }
+.ep p { grid-column: 2; font-size: 16px; color: var(--soft); line-height: 1.6; }
+.ep .dur { color: var(--muted); font-size: 14px; white-space: nowrap; padding-top: 8px; font-variant-numeric: tabular-nums; }
+.ep .session { grid-column: 2 / 4; display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; padding: 12px 16px; background: var(--mid); border-radius: 10px; font-size: 15px; color: var(--cream); }
+.ep .session span { color: var(--muted); white-space: nowrap; }
+.ep .session b { font-weight: 500; color: var(--gold-light); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; margin-right: 10px; }
+
+/* Ergebnis */
+.result { background: var(--mid); }
+.result .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.result ol { list-style: none; counter-reset: r; padding: 0; margin: 0; }
+.result li { counter-increment: r; display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-top: 1px solid var(--line); color: var(--soft); }
+.result li::before { content: counter(r, decimal-leading-zero); font-family: var(--display); font-size: 24px; color: var(--gold); line-height: 1.2; }
+
+/* Fall */
+.case blockquote { margin: 28px 0 0; padding-left: 24px; border-left: 2px solid var(--gold); font-family: var(--display); font-size: clamp(26px, 3.4vw, 34px); font-style: italic; line-height: 1.3; }
+.case .story { display: grid; gap: 18px; color: var(--soft); max-width: 68ch; }
+
+/* Über Robin */
+.about .grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
+.about img { border-radius: 14px; }
+.about .text { display: grid; gap: 20px; }
+.about .text p { color: var(--soft); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.facts span { font-size: 13px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 40px; color: var(--soft); }
+
+/* Angebot */
+.offer .grid { display: grid; grid-template-columns: 1fr 440px; gap: 64px; align-items: center; }
+.offer ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.offer li { display: flex; gap: 14px; color: var(--soft); }
+.offer li::before { content: ""; flex: none; width: 18px; height: 1px; background: var(--gold); margin-top: 14px; }
+.offer li.bonus { color: var(--cream); }
+.offer li.bonus b { color: var(--gold-light); font-weight: 500; }
+.card { background: var(--mid); border: 1px solid var(--gold); border-radius: 18px; padding: 40px 36px; display: grid; gap: 18px; }
+.price { display: flex; align-items: baseline; gap: 12px; }
+.price strong { font-family: var(--display); font-weight: 500; font-size: 88px; line-height: 1; color: var(--gold-light); }
+.price span { font-size: 15px; color: var(--muted); }
+.card .btn { width: 100%; font-size: 16px; padding-block: 17px; }
+.card small { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.note { font-size: 14px; color: var(--soft); background: var(--dark); border-radius: 10px; padding: 12px 16px; }
+
+/* Warteliste */
+.wl { display: grid; gap: 12px; }
+.wl input[type=text], .wl input[type=email] { width: 100%; font: inherit; font-size: 16px; color: var(--cream); background: var(--dark); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; }
+.wl label.consent { display: flex; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; align-items: flex-start; }
+.wl label.consent input { margin-top: 3px; accent-color: var(--gold); }
+.wl .hp { position: absolute; left: -9999px; }
+.wl .err { color: #E8A27C; font-size: 14px; }
+.wl .ok { color: var(--gold-light); font-size: 16px; }
+
+/* FAQ */
+.faq .list { margin-top: 40px; border-bottom: 1px solid var(--line); }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 0; display: flex; justify-content: space-between; gap: 24px; font-family: var(--display); font-size: 24px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--body); font-size: 26px; color: var(--gold); line-height: 1; transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 24px; color: var(--soft); max-width: 68ch; }
+
+.closing h2 { font-size: clamp(40px, 6vw, 66px); }
+footer { border-top: 1px solid var(--line); padding-block: 36px max(36px, env(safe-area-inset-bottom, 0px)); font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+footer a { color: var(--soft); text-decoration: none; }
+
+/* Zustände: offen, bald, zu */
+[data-show] { display: none; }
+body[data-zustand=offen] [data-show~=offen], body[data-zustand=bald] [data-show~=bald], body[data-zustand=zu] [data-show~=zu] { display: revert; }
+body[data-zustand=offen] li[data-show~=offen], body[data-zustand=bald] li[data-show~=bald] { display: flex; }
+body[data-zustand=offen] .card[data-show~=offen], body[data-zustand=bald] .card[data-show~=bald], body[data-zustand=zu] .card[data-show~=zu] { display: grid; }
+body[data-zustand=offen] .actions[data-show~=offen], body[data-zustand=bald] .actions[data-show~=bald], body[data-zustand=zu] .actions[data-show~=zu] { display: flex; }
+
+@media (max-width: 900px) {
+  section { padding-block: 72px; }
+  .problem .grid, .about .grid, .offer .grid, .result .grid { grid-template-columns: 1fr; gap: 40px; }
+  .steps { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .hero { min-height: 680px; }
+  .hero .wrap { padding-block: 130px 64px; }
+  .hero::after { background: linear-gradient(0deg, rgba(23,21,15,0.98) 0%, rgba(23,21,15,0.8) 60%, rgba(23,21,15,0.45) 100%); }
+  .brand span { display: none; }
+  .problem li { flex-direction: column; gap: 4px; }
+  .ep { grid-template-columns: 1fr auto; }
+  .ep .no { grid-column: 1 / 3; padding-top: 0; }
+  .ep p, .ep .session { grid-column: 1 / 3; }
+  .ep .session { flex-direction: column; gap: 2px; }
+  .price strong { font-size: 72px; }
+  .card { padding: 32px 22px; }
+}
+</style>
+</head>
+<body data-zustand="offen">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://robinstolberg.de"><img src="assets/logo.png" alt="Logo Robin Stolberg" width="34" height="39"><span>ROBIN STOLBERG</span></a>
+    <a class="small" href="#angebot">Zum Angebot</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="hero-img" src="/assets/gipfel-nebelmeer.webp" alt="Berggipfel über einem Nebelmeer" width="2400" height="1350">
+    <div class="wrap">
+      <p class="label">Audiokurs für Unternehmer und Selbstständige</p>
+      <h1>Kopf gegen<br><i>Bauch</i></h1>
+      <p class="lead">So triffst du die Entscheidung, die du seit Monaten vor dir herschiebst. Mit deinem Atem, deinem Körper und einem klaren ersten Schritt im Kalender.</p>
+      <div class="actions" data-show="offen">
+        <a class="btn js-kaufen" href="#angebot">Jetzt für 147 € sichern</a>
+        <a class="btn btn-ghost" href="#inhalte">Was drin ist</a>
+      </div>
+      <div class="actions" data-show="bald zu">
+        <a class="btn" href="#angebot">Auf die Warteliste</a>
+        <a class="btn btn-ghost" href="#inhalte">Was drin ist</a>
+      </div>
+      <p class="window" data-show="offen">Nur bis Montag, 11. Januar, 23:59 Uhr</p>
+      <p class="window" data-show="bald">Verkauf vom 5. bis 11. Januar</p>
+      <p class="window" data-show="zu">Diese Runde ist geschlossen</p>
+      <div class="meta">
+        <span>6 Folgen</span>
+        <span>5 Breathwork und Sound Sessions</span>
+        <span>Guide als Arbeitsblatt</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem">
+    <div class="wrap grid">
+      <div>
+        <p class="label">Kennst du das?</p>
+        <h2>Du weißt es eigentlich längst. Und drehst dich trotzdem im Kreis.</h2>
+      </div>
+      <div>
+        <ul>
+          <li><b>Kopf</b>Die Pro und Contra Liste ist fertig. Schon zum fünften Mal.</li>
+          <li><b>Nachts</b>Um drei Uhr wach, dieselben Gedanken wie gestern.</li>
+          <li><b>Coaches</b>Noch ein Gespräch, noch ein Buch, noch eine Meinung.</li>
+          <li><b>Business</b>Die Entscheidung bleibt liegen und blockiert alles, was danach käme.</li>
+        </ul>
+        <p class="turn">Dir fehlt kein Argument, keine Zeit und keine Information. Du weichst einem Gefühl aus.</p>
+        <p class="after">Schiss, dass es schiefgeht. Schiss, was andere denken. Schuld, weil du jemanden enttäuschst. Trauer, weil etwas endet, das du aufgebaut hast. Solange du dieses Gefühl nicht spüren willst, liefert dir dein Kopf neue Argumente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="framework">
+    <div class="wrap">
+      <p class="label">Das Framework</p>
+      <h2>Deine Antwort liegt <i>über dem Nebel.</i></h2>
+      <p class="lead">Mitten im Nebel siehst du gerade mal zehn Meter weit. Egal, wie lange du nachdenkst. Also gehen wir nach oben.</p>
+      <figure><img src="assets/framework.webp" alt="Skizze: ein Weg führt aus dem Nebel über drei Stationen Atmen, Hören und Entscheiden auf einen Gipfel" width="1200" height="805" loading="lazy"></figure>
+      <div class="steps">
+        <div class="step"><p class="n">01</p><h3>Atmen. Raus aus dem Kopf.</h3><p>Wenn dein Körper ständig unter Strom steht, entscheidet Stress für dich. Dein Atem holt dich raus aus dem Brainfog.</p></div>
+        <div class="step"><p class="n">02</p><h3>Hören. Rein in den Körper.</h3><p>Mit dem Atem und den richtigen Klängen fängst du wieder an, deine innere Stimme zu hören. Kopf, Herz und Bauch bekommen jeder ihre Frage.</p></div>
+        <div class="step"><p class="n">03</p><h3>Entscheiden. Über dem Nebel.</h3><p>Plötzlich siehst du weit. Die Entscheidung liegt klar vor dir, und der erste Schritt auch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contents" id="inhalte">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label">Was drin ist</p>
+          <h2>Die Folgen bereiten dich vor. <i>Die Sessions sind das Erlebnis.</i></h2>
+        </div>
+        <p class="lead" style="max-width:36ch">Hör die Folgen, wo du willst: Auto, Spaziergang, Küche. Die Sessions machst du sitzend oder liegend, mit Kopfhörern und mit Zeit.</p>
+      </div>
+      <div class="eps">
+        <div class="ep"><span class="no">Folge 0</span><h3>Willkommen</h3><span class="dur">27 min</span><p>Wie du mit dem Kurs arbeitest und welche Entscheidung du mitbringst.</p></div>
+        <div class="ep"><span class="no">Folge 1</span><h3>Dein Problem ist keine Logik</h3><span class="dur">33 min</span><p>Du weißt, welchem Gefühl du ausweichst und mit welchen Ausweichmanövern dein Verstand dich beschäftigt hält.</p></div>
+        <div class="ep"><span class="no">Folge 2</span><h3>Atmen</h3><span class="dur">39 min</span><p>Raus aus dem Kopf. Wie du dich in vier Minuten runterfährst, wenn der Druck steigt.</p><div class="session"><span><b>Session</b>Ordnung durch Kohärenz</span><span>16 min</span></div></div>
+        <div class="ep"><span class="no">Folge 3</span><h3>Hören</h3><span class="dur">32 min</span><p>Rein in den Körper. Wie sich ein Ja in deinem Körper anfühlt und wie ein Nein.</p><div class="session"><span><b>Session</b>Verwandle Druck in Stabilität</span><span>39 min</span></div></div>
+        <div class="ep"><span class="no">Folge 4</span><h3>Entscheiden</h3><span class="dur">43 min</span><p>Über dem Nebel. Deine Entscheidung kommt aufs Papier, dein erster Schritt in den Kalender.</p><div class="session"><span><b>Session</b>Sleep Training</span><span>27 min</span></div></div>
+        <div class="ep"><span class="no">Folge 5</span><h3>Dein nächster Gipfel</h3><span class="dur">34 min</span><p>Nach dem Aufstieg geht es wieder ins Tal. Wie du dranbleibst, wenn der Alltag zurückkommt.</p></div>
+        <div class="ep"><span class="no">Bonus</span><h3>Zwei Sessions extra</h3><span class="dur">66 min</span><p>Ordnung durch Kohärenz als Instrumental Version (16 min) und Entspannter Wochenstart (50 min).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="result">
+    <div class="wrap grid">
+      <div>
+        <p class="label">Am Ende in deiner Hand</p>
+        <h2>Fünf Dinge, die du nach dem Kurs <i>wirklich hast.</i></h2>
+      </div>
+      <ol>
+        <li>Deine Entscheidung steht auf Papier.</li>
+        <li>Dein erster Schritt steht im Kalender, mit Tag und Uhrzeit.</li>
+        <li>Du kannst dich in vier Minuten runterfahren, wenn der Druck steigt.</li>
+        <li>Du weißt, wie sich ein Ja in deinem Körper anfühlt und wie ein Nein.</li>
+        <li>Du hast deinen eigenen Kompass für die nächste schwere Entscheidung.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="case">
+    <div class="wrap">
+      <p class="label">Aus meiner Arbeit</p>
+      <h2>Die Unternehmerin und die KI</h2>
+      <div class="story" style="margin-top:28px">
+        <p>Super erfolgreich, auf vielen Bühnen, ihr ganzes Business mit dem Kopf aufgebaut. Dann hat KI ihre Branche umgekrempelt. Sie musste ehrlich zu sich sein: Ich brauche mein Team so nicht mehr.</p>
+        <p>Jahrelang hat sie Pro und Contra Listen geschrieben, im Kopf, auf Papier, mit Coaches. Ihr Herz wusste es längst.</p>
+        <p>In drei Monaten haben wir die Gefühle gelöst, die die Entscheidung blockiert haben. Ihre Sprachnachricht danach:</p>
+      </div>
+      <blockquote>„Ich bin viel mehr im Herzen und mach viel mehr das, was mir wirklich Spaß macht.“</blockquote>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap grid">
+      <img src="assets/cover.webp" alt="Robin Stolberg vor einem Berggipfel über dem Nebel, Cover des Audiokurses Kopf gegen Bauch" width="900" height="900" loading="lazy">
+      <div class="text">
+        <p class="label">Dein Guide</p>
+        <h2>Ich bin Robin.</h2>
+        <p>Seit 8 Jahren bin ich selbstständig und seit mehr als 10 Jahren in tiefer innerer Arbeit. Ich begleite Unternehmer und Selbstständige mit Breathwork, Sound und Körperarbeit, in Coachings, auf Events und Retreats.</p>
+        <p>In diesem Kurs steckt das, was ich mit meinen Klienten mache, wenn eine Entscheidung festhängt. Als Audio, damit du es überall mitnehmen kannst.</p>
+        <div class="facts"><span>Breathwork</span><span>Sound Healing</span><span>Somatic Inner Work</span><span>Oxygen Advantage Instructor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="angebot" style="background:var(--mid)">
+    <div class="wrap grid">
+      <div>
+        <p class="label">Das bekommst du</p>
+        <h2>Alles, um deine Entscheidung <i>diesen Monat</i> zu treffen</h2>
+        <ul>
+          <li>6 Folgen, zusammen gut dreieinhalb Stunden</li>
+          <li>5 Breathwork und Sound Sessions, davon 2 als Bonus</li>
+          <li>Zu jeder Folge eine Zusammenfassung als PDF</li>
+          <li>Der Kopf gegen Bauch Guide als Arbeitsblatt</li>
+          <li>Zugang direkt nach der Zahlung, zum Hören in deinem Tempo</li>
+          <li class="bonus" data-show="offen bald"><span><b>Bonus nur in dieser Runde:</b> ein Coaching Call mit mir, in dem wir auf deine Entscheidung schauen.</span></li>
+        </ul>
+      </div>
+
+      <div class="card" data-show="offen">
+        <p class="label" style="margin:0">Kopf gegen Bauch · Audiokurs</p>
+        <div class="price"><strong>147 €</strong><span>einmalig</span></div>
+        <a class="btn js-kaufen" href="#angebot">Jetzt kaufen</a>
+        <p class="note">Nur bis Montag, 11. Januar, 23:59 Uhr. Danach schließe ich den Kurs wieder.</p>
+        <small>Sichere Zahlung über Stripe. Nach dem Kauf landest du direkt auf deiner Kursseite. Speicher sie dir am besten gleich ab.</small>
+      </div>
+
+      <div class="card" data-show="bald zu">
+        <p class="label" style="margin:0" data-show="bald">Verkauf vom 5. bis 11. Januar</p>
+        <p class="label" style="margin:0" data-show="zu">Diese Runde ist geschlossen</p>
+        <h3 data-show="bald">Trag dich ein, dann bekommst du am 5. Januar als Erstes den Link.</h3>
+        <h3 data-show="zu">Trag dich ein, dann sag ich dir Bescheid, wenn die nächste Runde startet.</h3>
+        <form class="wl" id="wl" novalidate>
+          <input type="text" name="vorname" placeholder="Vorname" autocomplete="given-name" aria-label="Vorname">
+          <input type="email" name="email" placeholder="E-Mail" autocomplete="email" aria-label="E-Mail">
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input type="checkbox" name="einwilligung"> <span>Ja, schick mir Infos zu Kopf gegen Bauch und meinen Beyond Hustle Newsletter. Abmelden geht jederzeit. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span></label>
+          <button class="btn" type="submit" id="wl-btn">Auf die Warteliste</button>
+          <p class="err" id="wl-err" hidden></p>
+          <p class="ok" id="wl-ok" hidden>Danke, du stehst drauf. Ich meld mich bei dir.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <p class="label">Fragen</p>
+      <h2>Gut zu wissen</h2>
+      <div class="list">
+        <details><summary>Brauche ich Erfahrung mit Breathwork?</summary><p>Nein. Ich erkläre dir jede Übung in den Folgen, und in den Sessions führe ich dich Schritt für Schritt. Du brauchst Kopfhörer, einen ruhigen Platz und Zeit.</p></details>
+        <details><summary>Wie bekomme ich Zugang?</summary><p>Direkt nach der Zahlung landest du auf deiner Kursseite mit allen Folgen, Sessions und PDFs. Den Link bekommst du zusätzlich per Mail. Du kannst alles im Browser hören oder herunterladen.</p></details>
+        <details><summary>Wie lange habe ich Zugang?</summary><p>Dauerhaft. Du kannst die Folgen und Sessions so oft hören, wie du willst, auch bei deiner nächsten schweren Entscheidung.</p></details>
+        <details><summary>Wie läuft der Coaching Call?</summary><p>Nach dem Kauf bekommst du einen Link, über den du dir einen Termin mit mir buchst. Am besten, wenn du bis Folge 4 gehört hast. Dann schauen wir zusammen auf deine Entscheidung.</p></details>
+        <details><summary>Warum kann ich den Kurs nur eine Woche kaufen?</summary><p>Ich öffne den Kurs in Runden. So kann ich mir für die Coaching Calls wirklich Zeit nehmen. Wenn du diese Runde verpasst, trag dich auf die Warteliste ein.</p></details>
+        <details><summary>Ist das für mich, wenn ich gar nicht selbstständig bin?</summary><p>Ich spreche im Kurs vor allem Unternehmer und Selbstständige an. Die Methode funktioniert bei jeder Entscheidung, die du vor dir herschiebst: Job, Beziehung, Umzug.</p></details>
+        <details><summary>Kann ich widerrufen?</summary><p>Weil du sofort Zugang zu allen Inhalten bekommst, stimmst du im Checkout zu, dass dein Widerrufsrecht mit dem Zugang erlischt. Wenn etwas technisch nicht klappt, schreib mir, ich kümmere mich.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <p class="label">Bereit?</p>
+      <h2>Raus aus dem Nebel.<br><i>Rauf auf deinen Gipfel.</i></h2>
+      <div class="actions" data-show="offen"><a class="btn js-kaufen" href="#angebot">Kopf gegen Bauch für 147 € sichern</a></div>
+      <div class="actions" data-show="bald zu"><a class="btn" href="#angebot">Auf die Warteliste</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Robin Stolberg · Breathwork · Sound Healing · Somatic Inner Work</span>
+    <span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/">robinstolberg.de</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Verkaufsfenster (Zeitzone Zürich/Berlin, Winterzeit = +01:00)
+  var OEFFNET   = new Date('2027-01-05T00:00:00+01:00');
+  var SCHLIESST = new Date('2027-01-11T23:59:59+01:00');
+  // Stripe Payment Link hier eintragen, sobald er angelegt ist:
+  var STRIPE_LINK = '';
+  var WARTELISTE = 'warteliste-kopf-gegen-bauch';
+
+  var q = new URLSearchParams(location.search).get('zustand');
+  var now = new Date();
+  var zustand = now < OEFFNET ? 'bald' : (now > SCHLIESST ? 'zu' : 'offen');
+  if (q === 'offen' || q === 'bald' || q === 'zu') zustand = q;
+  document.body.setAttribute('data-zustand', zustand);
+
+  if (STRIPE_LINK) {
+    document.querySelectorAll('.js-kaufen').forEach(function (a) { a.href = STRIPE_LINK; });
+  }
+
+  var form = document.getElementById('wl');
+  var err = document.getElementById('wl-err'), ok = document.getElementById('wl-ok'), btn = document.getElementById('wl-btn');
+  function fail(m) { err.textContent = m; err.hidden = false; }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault(); err.hidden = true;
+    var fd = new FormData(form);
+    var vorname = (fd.get('vorname') || '').toString().trim();
+    var email = (fd.get('email') || '').toString().trim();
+    if (!vorname) return fail('Bitte gib deinen Vornamen ein.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Bitte gib eine gültige E-Mail Adresse ein.');
+    if (!fd.get('einwilligung')) return fail('Bitte bestätige die Einwilligung, damit ich dir schreiben darf.');
+    btn.disabled = true; btn.textContent = 'Einen Moment';
+    try {
+      var r = await fetch('/api/workshop', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vorname: vorname, email: email, workshop: WARTELISTE, einwilligung: true, website: fd.get('website') || '' }) });
+      var d = await r.json().catch(function () { return {}; });
+      if (!r.ok || !d.ok) {
+        btn.disabled = false; btn.textContent = 'Auf die Warteliste';
+        return fail(d.error === 'email' ? 'Diese E-Mail Adresse scheint nicht zu funktionieren. Magst du sie prüfen?' : 'Da hat etwas nicht geklappt. Versuch es bitte nochmal.');
+      }
+      form.querySelectorAll('input, button, label').forEach(function (el) { el.hidden = true; });
+      ok.hidden = false;
+    } catch (x) {
+      btn.disabled = false; btn.textContent = 'Auf die Warteliste';
+      fail('Da hat etwas nicht geklappt. Versuch es bitte nochmal.');
+    }
+  });
+})();
+</script>
+</body>
+</html>

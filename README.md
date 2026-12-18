@@ -81,6 +81,14 @@ Video: `assets/bolt-test.mp4` mit Vorschaubild `assets/bolt-test-poster.jpg`. Es
 
 Der Kaufbutton verweist auf den Stripe Payment Link https://buy.stripe.com/cNi9AUgjOcjr39IcT167S01 (199 Euro, Gutscheincodes aktiv). Preise und Gutscheine werden in Stripe gepflegt, nicht auf der Seite. Der Preis 199 Euro steht zusätzlich im Text der Seite und muss bei einer Preisänderung in `sound-alchemy/index.html` angepasst werden.
 
+## Kopf gegen Bauch (robinstolberg.de/kopf-gegen-bauch)
+
+Verkaufsseite für den Audiokurs, 147 Euro, Verkaufsfenster 5. bis 11. Januar 2027.
+Fenster und Kauflink stehen als Konstanten unten im Skript von `kopf-gegen-bauch/index.html` (OEFFNET, SCHLIESST, STRIPE_LINK).
+Außerhalb des Fensters zeigt die Seite automatisch eine Warteliste. Vorschau: `?zustand=offen`, `?zustand=bald`, `?zustand=zu`.
+Warteliste läuft über `/api/workshop` mit dem Schlüssel `warteliste-kopf-gegen-bauch` (eigener Tag in SendFox, nicht "workshop").
+Die Kursseite für Käufer liegt NICHT hier, sondern in einem eigenen Netlify Projekt mit geheimer Adresse (wie die Danke Seite vom BreathWorking Space).
+
 ## Offene Punkte
 
 * Die drei größten Bilder in `assets/` sind sehr schwer (sku03029-web.jpg knapp 6 MB, guide-portrait-web.jpg und img7491-web.jpg je knapp 3 MB). Verkleinern verbessert die Ladezeit auf dem Handy deutlich.
