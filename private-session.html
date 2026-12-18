@@ -94,6 +94,25 @@ section{padding:96px 72px}
 .stimme-q{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,36px);font-weight:400;color:var(--cream);max-width:760px;margin:0 auto 24px;line-height:1.3}
 .stimme-name{font-size:13px;color:var(--terra);letter-spacing:.05em}
 
+
+/* STIMMEN */
+#stimmen{background:var(--mid)}
+.vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.vid-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0C0906;border-radius:4px}
+.vid-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.yt-lite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background-color:#0C0906;background-size:cover;background-position:center;display:block}
+.yt-lite::after{content:'';position:absolute;inset:0;background:rgba(12,9,6,.18);transition:background .25s}
+.yt-lite:hover::after{background:rgba(12,9,6,.05)}
+.yt-play{position:absolute;left:50%;top:50%;width:68px;height:68px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(23,21,15,.75);border:1px solid var(--terra);z-index:1;transition:transform .25s}
+.yt-play::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #F5EFE4}
+.yt-lite:hover .yt-play{transform:translate(-50%,-50%) scale(1.06)}
+.q-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px;margin-top:72px}
+.q-bar{width:28px;height:1px;background:var(--terra);margin-bottom:18px}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--cream);line-height:1.35;margin-bottom:14px}
+.q-name{font-size:14px;color:var(--cream);font-weight:500}
+.q-role{font-size:13px;color:var(--terra)}
+@media (max-width:960px){.vid-grid,.q-grid{grid-template-columns:1fr}.q-grid{margin-top:48px}}
+
 /* ANFRAGE */
 #anfrage{background:var(--cream)}
 .anfrage-head{max-width:620px;margin-bottom:48px}
@@ -249,9 +268,21 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
   </div>
 </section>
 
-<section id="stimme">
-  <p class="stimme-q" data-en="&quot;The sessions bring me more into my body and out of my head.&quot;">„Die Sessions holen mich mehr in den Körper und raus aus dem Kopf."</p>
-  <p class="stimme-name" data-en="Jonny, Crypto Investor">Jonny, Crypto Investor</p>
+<section id="stimmen">
+  <span class="sec-label dark-label" data-en="CLIENTS">KLIENTEN</span>
+  <h2 class="dark-title" data-en="What others say.">Was andere sagen.</h2>
+  <div class="vid-grid">
+    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="4R8G5qgIKKM" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/4R8G5qgIKKM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="9puMjd2696k" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/9puMjd2696k/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="o06XqcS2qvA" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/o06XqcS2qvA/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="OI3s3lJrySM" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/OI3s3lJrySM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+  </div>
+  <div class="q-grid">
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Overcame blockages that 2.5 years of psychotherapy hadn't resolved. In just two months.&quot;">„Blockaden bewältigt, die nicht mal durch 2,5 Jahre Psychotherapie erreicht wurden. Das in nur zwei Monaten."</p><p class="q-name">Anne Rytzmann</p><p class="q-role">Senior Consultant</p></div>
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Performance in business and relaxation in everyday life aren't mutually exclusive, they belong together.&quot;">„Performance im Business und Entspannung im Alltag schließen sich nicht aus, sie gehören zusammen."</p><p class="q-name">Sascha Boampong</p><p class="q-role" data-en="Serial Entrepreneur">Mehrfacher Unternehmer</p></div>
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;I was completely with myself. Out of my head, out of the 1000 thoughts, and into feeling.&quot;">„Ich war einfach komplett bei mir. Raus aus dem Kopf, aus den 1000 Gedanken, und rein ins Spüren."</p><p class="q-name">Felix Buba</p><p class="q-role" data-en="Care entrepreneur & coach">Pflegeunternehmer & Coach</p></div>
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;The sessions bring me more into my body and out of my head.&quot;">„Die Sessions holen mich mehr in den Körper und raus aus dem Kopf."</p><p class="q-name">Jonny</p><p class="q-role">Crypto Investor</p></div>
+  </div>
 </section>
 
 <section id="anfrage">
@@ -355,6 +386,18 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
     if (!w) location.href = url;
   });
 })();
+
+document.querySelectorAll('.yt-lite').forEach(function(b){
+  b.addEventListener('click', function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1';
+    f.title='YouTube Video';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    b.replaceWith(f);
+  });
+});
 </script>
 </body>
 </html>
