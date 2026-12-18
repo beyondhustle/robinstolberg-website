@@ -81,6 +81,15 @@ Video: `assets/bolt-test.mp4` mit Vorschaubild `assets/bolt-test-poster.jpg`. Es
 
 Der Kaufbutton verweist auf den Stripe Payment Link https://buy.stripe.com/cNi9AUgjOcjr39IcT167S01 (199 Euro, Gutscheincodes aktiv). Preise und Gutscheine werden in Stripe gepflegt, nicht auf der Seite. Der Preis 199 Euro steht zusätzlich im Text der Seite und muss bei einer Preisänderung in `sound-alchemy/index.html` angepasst werden.
 
+## Kopf gegen Bauch (robinstolberg.de/kopf-gegen-bauch)
+
+Verkaufsseite für den Audiokurs, 147 Euro, Stripe Payment Link https://buy.stripe.com/eVqcN65Faabj11A06f67S02 (Produkt prod_VpmNHxP16F5x1E), Verkaufsfenster 5. bis 11. Januar 2027.
+Fenster und Kauflink stehen als Konstanten unten im Skript von `kopf-gegen-bauch/index.html` (OEFFNET, SCHLIESST, STRIPE_LINK).
+Außerhalb des Fensters zeigt die Seite automatisch eine Warteliste. Vorschau: `?zustand=offen`, `?zustand=bald`, `?zustand=zu`.
+Warteliste läuft über `/api/workshop` mit dem Schlüssel `warteliste-kopf-gegen-bauch` (eigener Tag in SendFox, nicht "workshop").
+Nach dem Kauf leitet Stripe auf den Kursbereich weiter. Er liegt in einem separaten Netlify Projekt; die Adresse steht nur im Stripe Payment Link, nie in diesem Repository. Ändern: Ordner "Kursseite Netlify" (Desktop/Audio-Kurs) dort per Drag and Drop neu hochladen.
+Nach dem 11. Januar den Payment Link in Stripe deaktivieren (er zeigt dann einen Hinweis auf die Warteliste).
+
 ## Offene Punkte
 
 * Die drei größten Bilder in `assets/` sind sehr schwer (sku03029-web.jpg knapp 6 MB, guide-portrait-web.jpg und img7491-web.jpg je knapp 3 MB). Verkleinern verbessert die Ladezeit auf dem Handy deutlich.
