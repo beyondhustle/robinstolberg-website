@@ -60,6 +60,43 @@ section{padding:96px 72px}
 .ablauf-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--cream);margin-top:56px;max-width:640px}
 @media (max-width:960px){.ablauf-grid{grid-template-columns:1fr;gap:40px}}
 
+
+
+/* KENNST DU DAS */
+#fuer-wen{background:var(--cream)}
+.fw-sub{font-size:17px;font-weight:300;color:#5A4A3A;margin-top:16px;max-width:600px}
+.kd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.kd-card{background:#fff;border:1px solid rgba(26,18,8,.08);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.kd-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.kd-body{padding:26px 26px 30px}
+.kd-t{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;line-height:1.15;margin-bottom:12px}
+.kd-p{font-size:15.5px;font-weight:300;color:#4A3C2E;line-height:1.75}
+.kd-cta{margin-top:44px;display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.kd-cta .fw-note{margin-top:0}
+@media (max-width:960px){.kd-grid{grid-template-columns:1fr}}
+
+/* BEGLEITUNG */
+#begleitung{background:var(--cream)}
+.bg-intro{font-size:18px;font-weight:300;color:#5A4A3A;max-width:620px;margin-top:22px;line-height:1.75}
+.bg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:56px}
+.bg-card{background:#fff;border:1px solid rgba(26,18,8,.08);border-radius:6px;padding:36px 34px}
+.bg-m{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:12px}
+.bg-t{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;line-height:1.15;margin-bottom:16px}
+.bg-card p.bg-p{font-size:15.5px;font-weight:300;color:#4A3C2E;line-height:1.75}
+.bg-card p.bg-p+p.bg-p{margin-top:12px}
+.bg-incl{margin-top:64px;max-width:760px}
+.bg-incl h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;margin-bottom:20px}
+.bg-incl ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px}
+.bg-incl li{display:flex;gap:12px;font-size:16px;font-weight:300;align-items:flex-start}
+.bg-incl li .br-dot{margin-top:9px}
+.bg-cta{margin-top:48px}
+@media (max-width:960px){.bg-grid,.bg-incl ul{grid-template-columns:1fr}.bg-card{padding:28px 24px}}
+
+/* VERTRAULICH */
+#vertraulich{background:var(--dark)}
+.vt-wrap{max-width:720px}
+.vt-p{font-size:17px;font-weight:300;color:rgba(245,239,228,.72);line-height:1.8;margin-top:22px}
+
 /* WAS DU BRAUCHST */
 #brauchst{background:var(--cream);padding-top:72px;padding-bottom:72px}
 .br-list{display:flex;gap:48px;flex-wrap:wrap;margin-top:8px}
@@ -70,6 +107,27 @@ section{padding:96px 72px}
 #stimme{background:var(--mid);text-align:center}
 .stimme-q{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,36px);font-weight:400;color:var(--cream);max-width:760px;margin:0 auto 24px;line-height:1.3}
 .stimme-name{font-size:13px;color:var(--terra);letter-spacing:.05em}
+
+
+/* STIMMEN */
+#stimmen{background:var(--mid)}
+.vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.vid-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0C0906;border-radius:4px}
+.vid-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.yt-lite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background-color:#0C0906;background-size:cover;background-position:center;display:block}
+.yt-lite::after{content:'';position:absolute;inset:0;background:rgba(12,9,6,.18);transition:background .25s}
+.yt-lite:hover::after{background:rgba(12,9,6,.05)}
+.yt-play{position:absolute;left:50%;top:50%;width:68px;height:68px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(23,21,15,.75);border:1px solid var(--terra);z-index:1;transition:transform .25s}
+.yt-play::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #F5EFE4}
+.yt-lite:hover .yt-play{transform:translate(-50%,-50%) scale(1.06)}
+.q-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px;margin-top:72px}
+.q-bar{width:28px;height:1px;background:var(--terra);margin-bottom:18px}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--cream);line-height:1.35;margin-bottom:14px}
+.q-name{font-size:14px;color:var(--cream);font-weight:500}
+.q-role{font-size:13px;color:var(--terra)}
+.tp-line{margin-top:56px;font-size:15px;color:rgba(245,239,228,.65)}
+.tp-line a{color:var(--terra-l)}
+@media (max-width:960px){.vid-grid,.q-grid{grid-template-columns:1fr}.q-grid{margin-top:48px}}
 
 /* ANFRAGE */
 #anfrage{background:var(--cream)}
@@ -140,15 +198,18 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
 </section>
 
 <section id="fuer-wen">
-  <span class="sec-label" data-en="WHO IT'S FOR">FÜR WEN</span>
-  <h2 class="sec-title" data-en="This session is for you if …">Die Session passt zu dir, wenn …</h2>
-  <ul class="fw-list">
-    <li><svg class="fw-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-en="you run your own business.">du ein eigenes Business führst.</span></li>
-    <li><svg class="fw-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-en="you're only in your head and can't really switch off anymore.">du nur noch im Kopf bist und nicht mehr richtig abschalten kannst.</span></li>
-    <li><svg class="fw-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-en="the fire you started with has gone quiet, or a decision has been on the table for weeks.">das Feuer vom Anfang leiser geworden ist oder eine Entscheidung seit Wochen auf dem Tisch liegt.</span></li>
-    <li><svg class="fw-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-en="you're ready to change something.">du bereit bist, dafür etwas zu verändern.</span></li>
-  </ul>
-  <p class="fw-note" data-en="If you'd rather get a feel for it first, the newsletter is the better place to start.">Wenn du erst mal reinschnuppern willst, ist der <a href="index.html#hero">Newsletter</a> der bessere Einstieg.</p>
+  <span class="sec-label" data-en="SOUND FAMILIAR?">KENNST DU DAS?</span>
+  <h2 class="sec-title" data-en="You've built a lot. And yet something is missing.">Du hast viel aufgebaut. Und trotzdem fehlt was.</h2>
+  <p class="fw-sub" data-en="For entrepreneurs, founders and leaders who are ready to change something.">Für Unternehmer, Gründer und Führungskräfte, die bereit sind, etwas zu verändern.</p>
+  <div class="kd-grid">
+    <div class="kd-card"><img src="assets/kennst-kopf.webp" alt="Robin Stolberg mit den Fingern an den Schläfen" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="You only live in your head.">Du bist nur noch im Kopf.</p><p class="kd-p" data-en="You lie awake at night with your thoughts circling around your business. You overthink, and even on vacation you can't really switch off.">Du liegst nachts wach, und die Gedanken drehen sich ums Business. Du grübelst, und selbst im Urlaub kannst du nicht richtig abschalten.</p></div></div>
+    <div class="kd-card"><img src="assets/kennst-feuer.webp" alt="Robin Stolberg am Zeremonienfeuer" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="The fire you started with is gone.">Das Feuer vom Anfang ist weg.</p><p class="kd-p" data-en="You used to burn for your business. Today you function, push through and keep hustling. You keep putting decisions off.">Du hast mal für dein Business gebrannt. Heute funktionierst du, hältst durch und hustlest weiter. Entscheidungen schiebst du vor dir her.</p></div></div>
+    <div class="kd-card"><img src="assets/kennst-gespraech.webp" alt="Robin Stolberg im Gespräch" loading="lazy" width="900" height="675"><div class="kd-body"><p class="kd-t" data-en="You keep yourself distracted.">Du lenkst dich ab.</p><p class="kd-p" data-en="As long as the laptop is open, you don't have to feel your anger or your grief. So it stays open.">Solange der Laptop offen ist, musst du deine Wut nicht spüren oder deine Trauer. Also bleibt er offen.</p></div></div>
+  </div>
+  <div class="kd-cta">
+    <a href="#anfrage" class="btn" data-en="Free coaching call">Kostenloser Coaching Call</a>
+    <p class="fw-note" data-en="If you'd rather get a feel for it first, the newsletter is the better place to start.">Wenn du erst mal reinschnuppern willst, ist der <a href="index.html#hero">Newsletter</a> der bessere Einstieg.</p>
+  </div>
 </section>
 
 <section id="ablauf">
@@ -176,9 +237,73 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
   </div>
 </section>
 
-<section id="stimme">
-  <p class="stimme-q" data-en="&quot;The sessions bring me more into my body and out of my head.&quot;">„Die Sessions holen mich mehr in den Körper und raus aus dem Kopf."</p>
-  <p class="stimme-name" data-en="Jonny, Crypto Investor">Jonny, Crypto Investor</p>
+<section id="begleitung">
+  <span class="sec-label" data-en="WORKING WITH ME 1:1">DIE BEGLEITUNG</span>
+  <h2 class="sec-title" data-en="The longest journey in the world: from the head to the heart.">Die längste Reise der Welt: vom Kopf ins Herz.</h2>
+  <p class="bg-intro" data-en="4 months, 1:1. For 8 years I've been walking this path with entrepreneurs, founders and leaders, more than 500 people so far. It can feel exhausting at times. That's why we talk openly, and you get honest with yourself again.">4 Monate, 1:1. Seit 8 Jahren begleite ich Unternehmer, Gründer und Führungskräfte auf diesem Weg, über 500 Menschen bisher. Der Weg kann sich anstrengend anfühlen. Deshalb reden wir offen darüber, und du wirst wieder ehrlich zu dir selbst.</p>
+  <div class="bg-grid">
+    <div class="bg-card">
+      <p class="bg-m" data-en="MONTH 1">MONAT 1</p>
+      <p class="bg-t" data-en="Where do you really stand?">Wo stehst du wirklich?</p>
+      <p class="bg-p" data-en="First we look at where your body and your nervous system stand right now. What does your day look like, how do you live? Your lifestyle shapes how you think, feel and act.">Zuerst schauen wir, wo dein Körper und dein Nervensystem gerade stehen. Wie sieht dein Alltag aus, wie lebst du? Dein Lifestyle bestimmt, wie du denkst, fühlst und handelst.</p>
+      <p class="bg-p" data-en="With breath and nervous system tests we measure where you start, and work on your BOLT score with the Oxygen Advantage method. From day one we talk, feel and go into the body, with sessions, music and frequencies.">Mit Atemtests und Nervensystemtests messen wir, wo du startest, und arbeiten nach der Oxygen Advantage Methode an deinem BOLT Score. Von Anfang an reden wir, fühlen und gehen in den Körper, mit Sessions, Musik und Frequenzen.</p>
+    </div>
+    <div class="bg-card">
+      <p class="bg-m" data-en="MONTH 2">MONAT 2</p>
+      <p class="bg-t" data-en="Your head fights back">Dein Kopf wehrt sich</p>
+      <p class="bg-p" data-en="Now the shadows come up. Your body is learning a new reality, and your head fights it. It wants to brush it all off, finds reasons to postpone the call and resists with everything it has.">Jetzt kommen die Schatten hoch. Dein Körper lernt gerade eine neue Realität, und dein Kopf kämpft dagegen. Er will das Ganze abtun, findet Gründe, den Call zu verschieben, und wehrt sich mit allem, was er hat.</p>
+      <p class="bg-p" data-en="I prepare you for this. With transformative breathwork, your feelings and old patterns finally get room to express themselves.">Darauf bereite ich dich vor. Mit transformativer Atmung bekommen deine Gefühle und alten Muster endlich Raum, sich auszudrücken.</p>
+    </div>
+    <div class="bg-card">
+      <p class="bg-m" data-en="MONTH 3">MONAT 3</p>
+      <p class="bg-t" data-en="Turning the tables">Den Spieß umdrehen</p>
+      <p class="bg-p" data-en="Until now you've fitted your life around your business. Now you fit your business around your life.">Bisher hast du dein Leben ans Business angepasst. Jetzt passt du dein Business an dein Leben an.</p>
+      <p class="bg-p" data-en="So we look at your old habits: How do you show up in relationships, in business, how do you treat yourself? We work on your self talk and build your own spiritual practice.">Dafür schauen wir auf deine alten Gewohnheiten: Wie bist du in Beziehungen unterwegs, wie im Business, wie gehst du mit dir selbst um? Wir arbeiten an deinem Self Talk und bauen deine eigene spirituelle Praxis auf.</p>
+    </div>
+    <div class="bg-card">
+      <p class="bg-m" data-en="MONTH 4">MONAT 4</p>
+      <p class="bg-t" data-en="Your own path">Dein eigener Weg</p>
+      <p class="bg-p" data-en="Now it's about staying on this path on your own. I don't want to create dependence. Many find something bigger in this phase, a legacy, something they want to pass on.">Jetzt geht es darum, dass du allein auf diesem Weg bleibst. Ich will keine Abhängigkeit schaffen. Viele finden in dieser Phase etwas Größeres, eine Legacy, etwas, das sie weitergeben wollen.</p>
+      <p class="bg-p" data-en="One entrepreneur closed his old business, which made him money but not happy, and started something that opens his heart.">Ein Unternehmer hat sein altes Business an den Nagel gehängt, das ihm Geld gebracht hat, aber kein Glück, und etwas angefangen, bei dem sein Herz aufgeht.</p>
+    </div>
+  </div>
+  <div class="bg-incl">
+    <h3 data-en="What's included">Was dazugehört</h3>
+    <ul>
+      <li><span class="br-dot"></span><span data-en="A 1:1 call with me every two weeks">Alle zwei Wochen ein 1:1 Call mit mir</span></li>
+      <li><span class="br-dot"></span><span data-en="WhatsApp contact with me personally between calls">Zwischen den Calls WhatsApp Kontakt zu mir persönlich</span></li>
+      <li><span class="br-dot"></span><span data-en="My app with breath and sound sessions">Meine App mit Atem und Sound Sessions</span></li>
+      <li><span class="br-dot"></span><span data-en="6 months in the Inner Office, my live sessions with a small group">6 Monate Inner Office, meine Live Sessions in kleiner Runde</span></li>
+    </ul>
+  </div>
+  <div class="bg-cta"><a href="#anfrage" class="btn" data-en="Free coaching call">Kostenloser Coaching Call</a></div>
+</section>
+
+<section id="vertraulich">
+  <div class="vt-wrap">
+    <span class="sec-label dark-label" data-en="CONFIDENTIAL">VERTRAULICH</span>
+    <h2 class="dark-title" data-en="What we talk about stays between us.">Was wir besprechen, bleibt bei uns.</h2>
+    <p class="vt-p" data-en="I work with CEOs and founders who lead many employees, with people in the public eye and in politics. Here you can show up with everything that's going on for you. None of it is carried into the public.">Ich arbeite mit CEOs und Gründern, die viele Mitarbeiter führen, mit Menschen, die in der Öffentlichkeit stehen, und mit Menschen aus der Politik. Hier darfst du dich mit allen deinen Themen zeigen. Nichts davon wird in die Öffentlichkeit getragen.</p>
+  </div>
+</section>
+
+<section id="stimmen">
+  <span class="sec-label dark-label" data-en="CLIENTS">KLIENTEN</span>
+  <h2 class="dark-title" data-en="What others say.">Was andere sagen.</h2>
+  <div class="vid-grid">
+    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="4R8G5qgIKKM" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/4R8G5qgIKKM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="9puMjd2696k" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/9puMjd2696k/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="o06XqcS2qvA" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/o06XqcS2qvA/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+    <div class="vid-wrap"><button type="button" class="yt-lite" data-id="OI3s3lJrySM" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/OI3s3lJrySM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
+  </div>
+  <div class="q-grid">
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Overcame blockages that 2.5 years of psychotherapy hadn't resolved. In just two months.&quot;">„Blockaden bewältigt, die nicht mal durch 2,5 Jahre Psychotherapie erreicht wurden. Das in nur zwei Monaten."</p><p class="q-name">Anne Rytzmann</p><p class="q-role">Senior Consultant</p></div>
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Self employed for years and suffocating under daily tasks. I went from reacting back to acting.&quot;">„Seit Jahren selbständig und erstickte unter den täglichen Aufgaben. Ich bin aus dem Reagieren wieder ins Agieren gekommen."</p><p class="q-name">Gabriele Prellwitz</p><p class="q-role" data-en="Self employed">Selbständig</p></div>
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;I was looking for coaching that goes beyond pure business coaching. I found it here.&quot;">„Ich habe nach einem Coaching gesucht, das über reines Businesscoaching hinausgeht. Dies habe ich hier gefunden."</p><p class="q-name">Inga P.</p></div>
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Performance in business and relaxation in everyday life aren't mutually exclusive, they belong together.&quot;">„Performance im Business und Entspannung im Alltag schließen sich nicht aus, sie gehören zusammen."</p><p class="q-name">Sascha Boampong</p><p class="q-role" data-en="Serial Entrepreneur">Mehrfacher Unternehmer</p></div>
+    <div><div class="q-bar"></div><p class="q-text" data-en="&quot;Thank you for being someone I can trust with absolutely everything, without being judged.&quot;">„Danke, dass man dir zu 100% alles anvertrauen kann, ohne verurteilt zu werden."</p><p class="q-name">Christoph Barg</p></div>
+  </div>
+  <p class="tp-line" data-en="4.9 out of 5 from 98 reviews on Trustpilot.">4,9 von 5 aus 98 Bewertungen auf <a href="https://ch.trustpilot.com/review/robinstolberg.de" target="_blank" rel="noopener">Trustpilot</a>.</p>
 </section>
 
 <section id="anfrage">
@@ -227,6 +352,10 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
     <details class="faq-item">
       <summary data-en="What if I still don't know what I want afterwards?">Was, wenn ich danach immer noch nicht weiß, was ich will?</summary>
       <p data-en="Then at least you know what's holding you back. That's often the most important step.">Dann weißt du zumindest, was dich festhält. Das ist oft der wichtigste Schritt.</p>
+    </details>
+    <details class="faq-item">
+      <summary data-en="Will what I share stay confidential?">Bleibt das, was ich erzähle, vertraulich?</summary>
+      <p data-en="Yes. Everything from the call and from working together stays between us.">Ja. Alles aus dem Call und aus der Begleitung bleibt zwischen uns.</p>
     </details>
     <details class="faq-item">
       <summary data-en="How does the session take place?">Wie findet die Session statt?</summary>
@@ -278,6 +407,18 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
     if (!w) location.href = url;
   });
 })();
+
+document.querySelectorAll('.yt-lite').forEach(function(b){
+  b.addEventListener('click', function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1';
+    f.title='YouTube Video';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    b.replaceWith(f);
+  });
+});
 </script>
 </body>
 </html>
