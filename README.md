@@ -87,7 +87,7 @@ Verkaufsseite für den Audiokurs, 147 Euro, Stripe Payment Link https://buy.stri
 Fenster und Kauflink stehen als Konstanten unten im Skript von `kopf-gegen-bauch/index.html` (OEFFNET, SCHLIESST, STRIPE_LINK).
 Außerhalb des Fensters zeigt die Seite automatisch eine Warteliste. Vorschau: `?zustand=offen`, `?zustand=bald`, `?zustand=zu`.
 Warteliste läuft über `/api/workshop` mit dem Schlüssel `warteliste-kopf-gegen-bauch` (eigener Tag in SendFox, nicht "workshop").
-Nach dem Kauf zeigt Stripe vorerst den Link zum Drive Ordner. Später: eigene Kursseite in einem separaten Netlify Projekt mit geheimer Adresse (wie die Danke Seite vom BreathWorking Space), nie in diesem Repository.
+Nach dem Kauf leitet Stripe auf den Kursbereich weiter. Er liegt in einem separaten Netlify Projekt; die Adresse steht nur im Stripe Payment Link, nie in diesem Repository. Ändern: Ordner "Kursseite Netlify" (Desktop/Audio-Kurs) dort per Drag and Drop neu hochladen.
 Nach dem 11. Januar den Payment Link in Stripe deaktivieren (er zeigt dann einen Hinweis auf die Warteliste).
 
 ## Offene Punkte
