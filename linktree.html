@@ -38,6 +38,9 @@ a:hover{color:var(--cream)}
 .link-card:hover{border-color:var(--terra);transform:translateY(-2px);background:var(--card)}
 .link-card:hover .link-title{color:var(--terra-l)}
 .link-body{min-width:0}
+.link-card.has-thumb .link-body{flex:1}
+.link-thumb{flex:none;width:84px;height:84px;border-radius:6px;object-fit:cover;border:1px solid rgba(184,146,90,.45)}
+@media (max-width:400px){.link-thumb{width:68px;height:68px}}
 .link-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:10px;transition:color .3s}
 .badge{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-l);border:1px solid rgba(184,146,90,.4);border-radius:20px;padding:3px 10px;font-weight:600}
 .event-meta{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
@@ -76,6 +79,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 <h1 class="name">Robin Stolberg</h1>
 <p class="claim" data-en="You used to burn for your business. Let's get back to peace &amp; clarity.">Du hast mal für dein Business gebrannt. Lass uns zurück zu Frieden &amp; Klarheit.</p>
 <div class="links">
+<a class="link-card is-highlight has-thumb" href="https://luma.com/beymy560" target="_blank" rel="noopener">
+<img class="link-thumb" src="assets/vision-quest-thumb.webp" alt="" width="84" height="84">
+<div class="link-body">
+<p class="next-label" data-en="29 December, online">29. Dezember, online</p>
+<p class="link-title" data-en="Vision Quest 2027">Vision Quest 2027</p>
+<p class="link-desc" data-en="Breath, sound and vision work between the years. 8 to 9:30 pm.">Atem, Sound und Visionsarbeit zwischen den Jahren. 20:00 bis 21:30 Uhr.</p>
+</div>
+<span class="link-arrow">→</span>
+</a>
 <a class="link-card is-highlight" href="https://robinstolberg.de/coaching" target="_blank" rel="noopener">
 <div class="link-body">
 <p class="next-label" data-en="1:1 guidance">1:1 Begleitung</p>
