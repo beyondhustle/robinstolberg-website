@@ -456,5 +456,36 @@ document.querySelectorAll('.yt-lite').forEach(function(b){
   start();
 })();
 </script>
+<script>
+/* KillerPlayer: Player direkt laden, großer Playbutton liegt darüber, erster Klick startet mit Ton */
+(function(){
+  var ovs=[];
+  document.querySelectorAll('.yt-lite[data-kp]').forEach(function(b){
+    var p=b.parentNode;
+    var f=document.createElement('iframe');
+    f.src='https://killerplayer.com/watch/video/'+b.dataset.kp;
+    f.title=b.dataset.title||'Video';
+    f.setAttribute('loading','lazy');
+    f.setAttribute('frameborder','0');
+    f.allow='fullscreen; autoplay; encrypted-media; picture-in-picture';
+    f.setAttribute('allowfullscreen','');
+    f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+    var o=document.createElement('span');
+    o.className='yt-play';
+    o.setAttribute('aria-hidden','true');
+    o.style.pointerEvents='none';
+    o.style.transition='opacity .3s';
+    if(getComputedStyle(p).position==='static'){p.style.position='relative';}
+    b.replaceWith(f);
+    p.appendChild(o);
+    ovs.push([f,o]);
+  });
+  window.addEventListener('blur',function(){
+    setTimeout(function(){
+      ovs.forEach(function(x){ if(document.activeElement===x[0]){ x[1].style.opacity='0'; } });
+    },0);
+  });
+})();
+</script>
 </body>
 </html>
