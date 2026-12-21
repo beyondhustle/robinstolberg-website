@@ -426,6 +426,17 @@ footer{background:var(--dark);border-top:1px solid rgba(245,239,228,.07)}
   });
 })();
 
+    // KillerPlayer: Player direkt einsetzen (lazy), damit ein Klick reicht
+    document.querySelectorAll('.yt-lite[data-kp]').forEach(function(b){
+      var f = document.createElement('iframe');
+      f.src = 'https://killerplayer.com/watch/video/' + b.dataset.kp;
+      f.title = b.dataset.title || 'Video';
+      f.setAttribute('frameborder','0');
+      f.setAttribute('loading','lazy');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen','');
+      b.replaceWith(f);
+    });
 document.querySelectorAll('.yt-lite').forEach(function(b){
   b.addEventListener('click', function(){
     var f=document.createElement('iframe');
