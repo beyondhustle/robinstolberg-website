@@ -1637,7 +1637,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
               </div>
             </div>
             <div class="phone-screen">
-              <button type="button" class="yt-lite" data-id="MaL8fvYJuAw" data-title="Beyond Hustle Event" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/MaL8fvYJuAw/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
+              <button type="button" class="yt-lite" data-id="MaL8fvYJuAw" data-kp="7c6f9dd5-ec4a-42f6-94e9-ac428ba48c45" data-title="Beyond Hustle Event" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/MaL8fvYJuAw/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
             </div>
           </div>
           <div class="phone-home-bar"></div>
@@ -1655,16 +1655,16 @@ html, body { overflow-x: hidden; overflow-x: clip; }
     </div>
     <div class="vid-grid">
       <div class="vid-wrap reveal">
-        <button type="button" class="yt-lite" data-id="4R8G5qgIKKM" data-title="YouTube video player" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/4R8G5qgIKKM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
+        <button type="button" class="yt-lite" data-id="4R8G5qgIKKM" data-kp="f5f6f0d6-76f4-4568-a028-3621cd925d1b" data-title="YouTube video player" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/4R8G5qgIKKM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
       </div>
       <div class="vid-wrap reveal">
-        <button type="button" class="yt-lite" data-id="9puMjd2696k" data-title="YouTube video player" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/9puMjd2696k/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
+        <button type="button" class="yt-lite" data-id="9puMjd2696k" data-kp="e4004d79-c539-438d-b11e-10fade369b8f" data-title="YouTube video player" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/9puMjd2696k/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
       </div>
       <div class="vid-wrap reveal">
-        <button type="button" class="yt-lite" data-id="o06XqcS2qvA" data-title="YouTube video player" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/o06XqcS2qvA/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
+        <button type="button" class="yt-lite" data-id="o06XqcS2qvA" data-kp="67235282-2c86-4b9d-89e9-425ea41c434a" data-title="YouTube video player" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/o06XqcS2qvA/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
       </div>
       <div class="vid-wrap reveal">
-        <button type="button" class="yt-lite" data-id="OI3s3lJrySM" data-title="YouTube video player" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/OI3s3lJrySM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
+        <button type="button" class="yt-lite" data-id="OI3s3lJrySM" data-kp="bf00beab-6604-428f-97fe-337d9ed5c208" data-title="YouTube video player" aria-label="Video abspielen" data-en-aria="Play video" style="background-image:url('https://i.ytimg.com/vi/OI3s3lJrySM/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button>
       </div>
     </div>
   </section>
@@ -1997,7 +1997,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
     document.querySelectorAll('.yt-lite').forEach(function(b){
       b.addEventListener('click', function(){
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1';
+        f.src = b.dataset.kp ? 'https://killerplayer.com/watch/video/' + b.dataset.kp : 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1';
         f.title = b.dataset.title || 'YouTube Video';
         f.setAttribute('frameborder','0');
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
