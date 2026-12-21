@@ -208,6 +208,13 @@ footer{padding:60px 0 40px;background:var(--mid);border-top:1px solid rgba(245,2
 }
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .btn{border-radius:40px!important}
+.yt-lite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#0C0906 center/cover no-repeat;display:block}
+.yt-lite::after{content:"";position:absolute;inset:0;background:rgba(12,9,6,.18);transition:background .25s}
+.yt-lite:hover::after{background:rgba(12,9,6,.05)}
+.yt-play{position:absolute;left:50%;top:50%;width:68px;height:68px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(23,21,15,.75);border:1px solid #B8925A;z-index:1;transition:transform .25s}
+.yt-play::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #F5EFE4}
+.yt-lite:hover .yt-play{transform:translate(-50%,-50%) scale(1.06)}
+.phone-screen{position:relative}
 </style>
 <template id="__bundler_thumbnail" data-bg-color="#161510">
     <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
@@ -380,7 +387,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
     <h2 class="reveal" data-en="Experiences that speak for themselves">Erfahrungen, die für sich sprechen</h2>
     <div class="phone-frame reveal">
       <div class="notch"></div>
-      <div class="phone-screen"><iframe src="https://killerplayer.com/watch/video/afb3083f-302d-4bff-b681-7dca5bc7efae" loading="lazy" title="Erfahrungsbericht" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="phone-screen"><button type="button" class="yt-lite" data-kp="afb3083f-302d-4bff-b681-7dca5bc7efae" aria-label="Video abspielen" style="background-image:url('https://i.ytimg.com/vi/xiUckNahSzo/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span></button></div>
     </div>
     <p class="testi-attr reveal" style="margin-top:24px" data-en="Nicolai Tortuga · Entrepreneur, Speaker &amp; Author">Nicolai Tortuga · Unternehmer, Speaker &amp; Autor</p>
   </div>
@@ -470,6 +477,20 @@ document.getElementById('applyForm').addEventListener('submit', function (e) {
   const f = new FormData(e.target);
   const text = `Bewerbung The Inner Office%0A%0AName: ${encodeURIComponent(f.get('name'))}%0AE-Mail: ${encodeURIComponent(f.get('email'))}%0ASelbstständig: ${encodeURIComponent(f.get('selbststaendig'))}%0AVeränderung: ${encodeURIComponent(f.get('change'))}%0AKanal: ${encodeURIComponent(f.get('kanal'))}%0ANummer: ${encodeURIComponent(f.get('nummer'))}`;
   window.open(`https://wa.me/66933671848?text=${text}`, '_blank');
+});
+</script>
+<script>
+document.querySelectorAll('.yt-lite[data-kp]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://killerplayer.com/watch/video/'+b.dataset.kp;
+    f.title='Erfahrungsbericht';
+    f.allow='fullscreen; autoplay; encrypted-media; picture-in-picture';
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('frameborder','0');
+    f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+    b.replaceWith(f);
+  });
 });
 </script>
 </body>

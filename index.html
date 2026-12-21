@@ -1993,17 +1993,6 @@ html, body { overflow-x: hidden; overflow-x: clip; }
     }
 
 
-    // KillerPlayer: Player direkt einsetzen (lazy), damit ein Klick reicht
-    document.querySelectorAll('.yt-lite[data-kp]').forEach(function(b){
-      var f = document.createElement('iframe');
-      f.src = 'https://killerplayer.com/watch/video/' + b.dataset.kp;
-      f.title = b.dataset.title || 'Video';
-      f.setAttribute('frameborder','0');
-      f.setAttribute('loading','lazy');
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.setAttribute('allowfullscreen','');
-      b.replaceWith(f);
-    });
     // YouTube: Player erst beim Klick laden
     document.querySelectorAll('.yt-lite').forEach(function(b){
       b.addEventListener('click', function(){
@@ -2011,7 +2000,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
         f.src = b.dataset.kp ? 'https://killerplayer.com/watch/video/' + b.dataset.kp : 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1';
         f.title = b.dataset.title || 'YouTube Video';
         f.setAttribute('frameborder','0');
-        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        f.allow = 'fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         f.setAttribute('allowfullscreen','');
         f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
         b.replaceWith(f);
