@@ -95,6 +95,7 @@ section{position:relative}
 .offer-top h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:18px}
 .offer-top p{color:var(--sand);font-size:17px}
 .offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(245,239,228,.08);max-width:900px;margin:0 auto}
+.offer-card:last-child:nth-child(odd){grid-column:1/-1}
 .offer-card{background:var(--mid);padding:40px;display:flex;flex-direction:column;gap:16px}
 .offer-card .num{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--terra-l)}
 .offer-card h3{font-size:21px;color:var(--cream);font-weight:500;font-family:'DM Sans',sans-serif}
@@ -288,16 +289,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
   <div class="wrap">
     <div class="offer-top reveal">
       <p class="label" style="display:flex;justify-content:center" data-en="What the Inner Office is">Was ist das Inner Office</p>
-      <h2 data-en="Community, live sessions and an app for your nervous system.">Community, Live Sessions und eine App für dein Nervensystem.</h2>
+      <h2 data-en="Community, live sessions and an audio app for your nervous system.">Community, Live Sessions und eine Audio App für dein Nervensystem.</h2>
       <p data-en="A monthly space that brings you into contact with yourself, live and between the calls.">Ein monatlicher Raum, der dich in Kontakt mit dir selbst bringt, live und zwischen den Calls.</p>
     </div>
     <div class="offer-grid reveal">
       <div class="offer-card"><span class="num">01</span><h3 data-en="4 live sessions a month">4 Live-Sessions im Monat</h3><p data-en="Monday morning &amp; Monday evening, every two weeks, live with Robin.">Montagmorgen &amp; Montagabend, alle zwei Wochen, live mit Robin.</p></div>
-      <div class="offer-card"><span class="num">02</span><h3 data-en="A 1:1 call with Robin">Ein 1:1 Call mit Robin</h3><p data-en="Personal guidance in direct exchange.">Persönliche Begleitung im direkten Austausch.</p></div>
-      <div class="offer-card"><span class="num">03</span><h3 data-en="Functional Inner Work app">Funktionale Inner Work App</h3><p data-en="Exercises for your nervous system, available anytime.">Übungen fürs Nervensystem, jederzeit verfügbar.</p></div>
-      <div class="offer-card"><span class="num">04</span><h3 data-en="Community of like-minded people">Community Gleichgesinnter</h3><p data-en="Exchange with entrepreneurs walking the same path.">Austausch mit Unternehmern, die denselben Weg gehen.</p></div>
-      <div class="offer-card"><span class="num">05</span><h3>Invitation Only</h3><p data-en="Entry happens exclusively after a private 1:1 session with me, not automatically through a subscription.">Der Eintritt erfolgt ausschließlich nach einer privaten 1:1 Session mit mir, nicht automatisch über ein Abo.</p></div>
-      <div class="offer-card"><span class="num">06</span><h3 data-en="Discounted live tickets">Vergünstigte Live-Tickets</h3><p data-en="Reduced tickets for live events with Robin.">Reduzierte Tickets für Live-Events mit Robin.</p></div>
+      <div class="offer-card"><span class="num">02</span><h3 data-en="Audio app">Audio App</h3><p data-en="All breathworks, audio sessions and inner journeys, available anytime.">Alle Breathworks, Audio Sessions und inneren Reisen, jederzeit verfügbar.</p></div>
+      <div class="offer-card"><span class="num">03</span><h3 data-en="Community of like-minded people">Community Gleichgesinnter</h3><p data-en="Exchange with entrepreneurs walking the same path.">Austausch mit Unternehmern, die denselben Weg gehen.</p></div>
+      <div class="offer-card"><span class="num">04</span><h3>Invitation Only</h3><p data-en="Entry happens exclusively after a private 1:1 session with me, not automatically through a subscription.">Der Eintritt erfolgt ausschließlich nach einer privaten 1:1 Session mit mir, nicht automatisch über ein Abo.</p></div>
+      <div class="offer-card"><span class="num">05</span><h3 data-en="Discounted live tickets">Vergünstigte Live-Tickets</h3><p data-en="Reduced tickets for live events with Robin.">Reduzierte Tickets für Live-Events mit Robin.</p></div>
     </div>
     <p class="offer-note reveal" data-en="Membership with a 6-month minimum term.">Mitgliedschaft mit 6 Monaten Mindestlaufzeit.</p>
   </div>
@@ -341,9 +341,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 <section id="price">
   <div class="wrap price-wrap reveal">
     <p class="label" style="display:flex;justify-content:center" data-en="Membership">Mitgliedschaft</p>
-    <p class="price-amount">249 € <span data-en="/ month">/ Monat</span></p>
+    <p class="price-amount" data-en="By invitation">Auf Einladung</p>
     <p class="price-term" data-en="6-month minimum term · Invitation Only">6 Monate Mindestlaufzeit · Invitation Only</p>
-    <p class="price-note" data-en="Why 6 months? Because real change isn't a trial phase. Entry happens exclusively after a private 1:1 breathwork session with me.">Warum 6 Monate? Weil echte Veränderung keine Testphase ist. Der Eintritt erfolgt ausschließlich nach einer privaten 1:1 Breathwork-Session mit mir.</p>
+    <p class="price-note" data-en="We talk about the price and all details personally, in your private 1:1 breathwork session. Why 6 months? Because real change isn't a trial phase.">Den Preis und alle Details besprechen wir persönlich, in deiner privaten 1:1 Breathwork-Session. Warum 6 Monate? Weil echte Veränderung keine Testphase ist.</p>
   </div>
 </section>
 
