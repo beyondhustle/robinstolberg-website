@@ -220,8 +220,8 @@ body[data-zustand=offen] .actions[data-show~=offen], body[data-zustand=bald] .ac
         <a class="btn" href="#angebot">Auf die Warteliste</a>
         <a class="btn btn-ghost" href="#inhalte">Was drin ist</a>
       </div>
-      <p class="window" data-show="offen">Nur bis Montag, 11. Januar, 23:59 Uhr</p>
-      <p class="window" data-show="bald">Verkauf vom 5. bis 11. Januar</p>
+      <p class="window" data-show="offen">Nur bis Sonntag, 24. Januar, 23:59 Uhr</p>
+      <p class="window" data-show="bald">Verkauf vom 20. bis 24. Januar</p>
       <p class="window" data-show="zu">Diese Runde ist geschlossen</p>
       <div class="meta">
         <span>6 Folgen</span>
@@ -346,14 +346,14 @@ body[data-zustand=offen] .actions[data-show~=offen], body[data-zustand=bald] .ac
         <p class="label" style="margin:0">Kopf gegen Bauch · Audiokurs</p>
         <div class="price"><strong>147 €</strong><span>einmalig</span></div>
         <a class="btn js-kaufen" href="#angebot">Jetzt kaufen</a>
-        <p class="note">Nur bis Montag, 11. Januar, 23:59 Uhr. Danach schließe ich den Kurs wieder.</p>
+        <p class="note">Nur bis Sonntag, 24. Januar, 23:59 Uhr. Danach schließe ich den Kurs wieder.</p>
         <small>Sichere Zahlung über Stripe. Nach dem Kauf landest du direkt in deinem Kursbereich. Speicher ihn dir am besten gleich als Lesezeichen ab.</small>
       </div>
 
       <div class="card" data-show="bald zu">
-        <p class="label" style="margin:0" data-show="bald">Verkauf vom 5. bis 11. Januar</p>
+        <p class="label" style="margin:0" data-show="bald">Verkauf vom 20. bis 24. Januar</p>
         <p class="label" style="margin:0" data-show="zu">Diese Runde ist geschlossen</p>
-        <h3 data-show="bald">Trag dich ein, dann bekommst du am 5. Januar als Erstes den Link.</h3>
+        <h3 data-show="bald">Trag dich ein, dann bekommst du am 20. Januar als Erstes den Link.</h3>
         <h3 data-show="zu">Trag dich ein, dann sag ich dir Bescheid, wenn die nächste Runde startet.</h3>
         <form class="wl" id="wl" novalidate>
           <input type="text" name="vorname" placeholder="Vorname" autocomplete="given-name" aria-label="Vorname">
@@ -376,7 +376,7 @@ body[data-zustand=offen] .actions[data-show~=offen], body[data-zustand=bald] .ac
         <details><summary>Brauche ich Erfahrung mit Breathwork?</summary><p>Nein. Ich erkläre dir jede Übung in den Folgen, und in den Sessions führe ich dich Schritt für Schritt. Du brauchst Kopfhörer, einen ruhigen Platz und Zeit.</p></details>
         <details><summary>Wie bekomme ich Zugang?</summary><p>Direkt nach der Zahlung landest du in deinem Kursbereich mit allen Folgen, Sessions und PDFs. Du kannst alles online hören oder herunterladen.</p></details>
         <details><summary>Wie lange habe ich Zugang?</summary><p>Dauerhaft. Du kannst die Folgen und Sessions so oft hören, wie du willst, auch bei deiner nächsten schweren Entscheidung.</p></details>
-        <details><summary>Wie läuft der Coaching Call?</summary><p>Nach dem Kauf schreibst du mir per WhatsApp, der Button steht in deinem Kursbereich. Dann machen wir einen Termin aus, am besten wenn du bis Folge 4 gehört hast. Dann schauen wir zusammen auf deine Entscheidung.</p></details>
+        <details><summary>Wie läuft der Coaching Call?</summary><p>Nach dem Kauf schreibst du mir per WhatsApp, der Button steht in deinem Kursbereich. Die Coaching Calls finden ab dem 16. Februar statt. Bis dahin hast du genug Zeit, alle Folgen zu hören. Dann schauen wir zusammen auf deine Entscheidung.</p></details>
         <details><summary>Warum kann ich den Kurs nur eine Woche kaufen?</summary><p>Ich öffne den Kurs in Runden. So kann ich mir für die Coaching Calls wirklich Zeit nehmen. Wenn du diese Runde verpasst, trag dich auf die Warteliste ein.</p></details>
         <details><summary>Ist das für mich, wenn ich gar nicht selbstständig bin?</summary><p>Ich spreche im Kurs vor allem Unternehmer und Selbstständige an. Die Methode funktioniert bei jeder Entscheidung, die du vor dir herschiebst: Job, Beziehung, Umzug.</p></details>
         <details><summary>Kann ich widerrufen?</summary><p>Weil du sofort Zugang zu allen Inhalten bekommst, stimmst du im Checkout zu, dass dein Widerrufsrecht mit dem Zugang erlischt. Wenn etwas technisch nicht klappt, schreib mir, ich kümmere mich.</p></details>
@@ -404,8 +404,8 @@ body[data-zustand=offen] .actions[data-show~=offen], body[data-zustand=bald] .ac
 <script>
 (function () {
   // Verkaufsfenster (Zeitzone Zürich/Berlin, Winterzeit = +01:00)
-  var OEFFNET   = new Date('2027-01-05T00:00:00+01:00');
-  var SCHLIESST = new Date('2027-01-11T23:59:59+01:00');
+  var OEFFNET   = new Date('2027-01-20T00:00:00+01:00');
+  var SCHLIESST = new Date('2027-01-24T23:59:59+01:00');
   // Stripe Payment Link hier eintragen, sobald er angelegt ist:
   var STRIPE_LINK = 'https://buy.stripe.com/eVqcN65Faabj11A06f67S02';
   var WARTELISTE = 'warteliste-kopf-gegen-bauch';
